@@ -5,6 +5,7 @@ import NumberKeysSection from "./sections/NumberKeysSection";
 import IndustriesShowcaseSection from "./sections/IndustriesShowcaseSection";
 import WhyChooseUsSection from "./sections/WhyChooseUsSection";
 import ReachmestBenefitsSection from "./sections/ReachmestBenefitsSection";
+import ReportingProofSection from "./sections/ReportingProofSection";
 import WaveGradientButton from "./sections/WaveGradientButton";
 
 const fadeUpVariant = {
@@ -104,6 +105,7 @@ export default function Home() {
       <IndustriesShowcaseSection />
       <WhyChooseUsSection />
       <ReachmestBenefitsSection />
+      <ReportingProofSection />
     </main>
   );
 }

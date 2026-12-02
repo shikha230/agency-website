@@ -27,7 +27,7 @@ const card = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -35,9 +35,9 @@ export default function WhyChooseUsSection() {
   return (
     <section
       id="why-choose-us"
-      className="relative overflow-hidden bg-[#f8fafc] px-5 py-20 text-[#101b25] sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      className="relative overflow-hidden bg-[#02040a] px-[clamp(1.25rem,5vw,5rem)] py-[clamp(2.5rem,6vh,5rem)] text-white"
     >
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[min(90vw,900px)] -translate-x-1/2 rounded-full bg-blue-100/60 blur-3xl" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[min(90vw,900px)] -translate-x-1/2 rounded-full bg-blue-500/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
         <motion.header
@@ -45,13 +45,13 @@ export default function WhyChooseUsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-10 text-center sm:mb-12"
+          className="mb-10 text-left sm:mb-12"
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-blue-600">Why Reachmest</p>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[42px]">
-            Why Global Brands Choose <span className="bg-gradient-to-r from-blue-700 to-cyan-500 bg-clip-text text-transparent">Reachmest</span>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-blue-400">Why Reachmest</p>
+          <h2 className="text-[28px] font-semibold leading-[1.2] tracking-tight sm:text-[32px]">
+            Why Global Brands Choose <span className="bg-gradient-to-r from-[#4da4f4] to-[#28c4dc] bg-clip-text text-transparent">Reachmest</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-3 max-w-3xl text-sm leading-[1.65] text-[#aeb9c6] sm:text-[15px]">
             Partnering with ambitious businesses across North America, Europe, and the Middle East.
           </p>
         </motion.header>
@@ -61,22 +61,22 @@ export default function WhyChooseUsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.16 }}
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-7"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
         >
           {reasons.map(({ title, icon: Icon }, index) => (
             <motion.article
               key={title}
               variants={card}
-              whileHover={{ y: -5, scale: 1.01 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              className={`group flex min-h-[112px] items-center gap-5 rounded-xl border bg-white px-5 py-5 shadow-[0_5px_18px_rgba(15,23,42,0.025)] transition-[border-color,box-shadow] duration-300 hover:border-blue-300 hover:shadow-[0_14px_32px_rgba(30,100,220,0.10)] sm:min-h-[132px] sm:gap-6 sm:px-7 ${
-                index === 0 ? "border-blue-200" : "border-slate-200"
+              whileHover={{ y: -4, scale: 1.01 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className={`group flex min-h-[112px] items-center gap-5 rounded-xl border bg-[#071827]/85 px-5 py-5 shadow-[0_8px_26px_rgba(0,0,0,0.18)] transition-[border-color,background-color,box-shadow] duration-300 hover:border-blue-400/50 hover:bg-[#0b2436] hover:shadow-[0_14px_34px_rgba(37,99,235,0.16)] sm:min-h-[132px] sm:gap-6 sm:px-7 ${
+                index === 0 ? "border-blue-400/40" : "border-white/10"
               }`}
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white sm:h-14 sm:w-14">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-300 transition-colors duration-300 group-hover:bg-blue-500/20 group-hover:text-cyan-300 sm:h-14 sm:w-14">
                 <Icon size={27} strokeWidth={1.55} />
               </span>
-              <h3 className="max-w-[290px] text-base font-medium leading-7 text-slate-800 sm:text-lg">{title}</h3>
+              <h3 className="max-w-[290px] text-base font-medium leading-7 text-slate-100 sm:text-lg">{title}</h3>
             </motion.article>
           ))}
         </motion.div>

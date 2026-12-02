@@ -41,17 +41,17 @@ const photos = [
 export default function ReachmestBenefitsSection() {
   const [expandedIndex, setExpandedIndex] = useState(null);
   return (
-    <section id="results" className="relative overflow-hidden bg-[#f1f4f6] px-5 py-16 text-[#101b25] sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-      <div className="pointer-events-none absolute -left-32 top-24 h-80 w-80 rounded-full bg-blue-100/70 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl">
+    <section id="results" className="relative overflow-hidden bg-[#02040a] px-[clamp(1.25rem,5vw,5rem)] py-[clamp(2.5rem,6vh,5rem)] text-white">
+      <div className="pointer-events-none absolute -left-32 top-24 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl">
         <motion.h2
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.7 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-7 text-3xl font-semibold tracking-tight sm:mb-8 sm:text-4xl"
+          className="mb-8 text-[28px] font-semibold leading-[1.2] tracking-tight sm:text-[32px]"
         >
-          Working with Reachmest <span className="bg-gradient-to-r from-[#124b70] to-[#287bbb] bg-clip-text text-transparent">pays off.</span>
+          Working with Reachmest <span className="bg-gradient-to-r from-[#4da4f4] to-[#28c4dc] bg-clip-text text-transparent">pays off.</span>
         </motion.h2>
 
         <div className="grid items-stretch gap-7 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1.34fr)] lg:gap-10">
@@ -70,7 +70,7 @@ export default function ReachmestBenefitsSection() {
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.48, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ scale: 1.025 }}
-                className={`min-h-0 overflow-hidden rounded-xl bg-slate-200 shadow-sm lg:aspect-auto ${photo.className}`}
+                className={`min-h-0 overflow-hidden rounded-xl border border-white/10 bg-[#0b1e2b] shadow-[0_8px_26px_rgba(0,0,0,0.18)] lg:aspect-auto ${photo.className}`}
               >
                 <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
               </motion.div>
@@ -94,7 +94,7 @@ export default function ReachmestBenefitsSection() {
                     hidden: { opacity: 0, y: 16 },
                     visible: { opacity: 1, y: 0, transition: { duration: 0.48, ease: [0.16, 1, 0.3, 1] } },
                   }}
-                  className={`overflow-hidden rounded-xl border bg-white transition-colors duration-300 ${isExpanded ? "border-blue-300 shadow-[0_10px_28px_rgba(25,85,150,0.08)]" : "border-slate-300"}`}
+                  className={`overflow-hidden rounded-xl border transition-[border-color,background-color,box-shadow] duration-300 ${isExpanded ? "border-blue-400/50 bg-[#0b2436] shadow-[0_14px_34px_rgba(37,99,235,0.16)]" : "border-white/10 bg-[#071827]/85 shadow-[0_8px_26px_rgba(0,0,0,0.18)]"}`}
                 >
                   <button
                     type="button"
@@ -103,12 +103,12 @@ export default function ReachmestBenefitsSection() {
                     onClick={() => setExpandedIndex(isExpanded ? null : index)}
                     className="flex min-h-[66px] w-full items-center gap-3 px-3.5 py-3 text-left sm:min-h-[72px] sm:gap-4 sm:px-4"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#032237] text-sm font-semibold text-amber-400">{index + 1}</span>
-                    <span className="flex-1 text-[13px] font-semibold leading-5 text-[#183145] sm:text-sm sm:leading-6">{benefit.title}</span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-sm font-semibold text-blue-300">{index + 1}</span>
+                    <span className="flex-1 text-[13px] font-semibold leading-5 text-slate-100 sm:text-sm sm:leading-6">{benefit.title}</span>
                     <motion.span
                       animate={{ rotate: isExpanded ? 45 : 0 }}
                       transition={{ duration: 0.22, ease: "easeOut" }}
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-400 text-[#08263a]"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#4da4f4] to-[#28c4dc] text-[#02040a]"
                     >
                       <Plus size={18} strokeWidth={2.5} />
                     </motion.span>
@@ -123,7 +123,7 @@ export default function ReachmestBenefitsSection() {
                         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="px-4 pb-4 pl-[3.9rem] text-sm leading-relaxed text-slate-600 sm:pl-[4.25rem]">{benefit.detail}</p>
+                        <p className="px-4 pb-4 pl-[3.9rem] text-sm leading-relaxed text-[#aeb9c6] sm:pl-[4.25rem]">{benefit.detail}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
