@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import image1 from "../assets/image (1).jpg";
-import image2 from "../assets/image (2).jpg";
-import image3 from "../assets/image (3).jpg";
-import image4 from "../assets/image (4).jpg";
-import image5 from "../assets/image (5).jpg";
+import image1 from "../../../assets/image (1).jpg";
+import image2 from "../../../assets/image (2).jpg";
+import image3 from "../../../assets/image (3).jpg";
+import image4 from "../../../assets/image (4).jpg";
+import image5 from "../../../assets/image (5).jpg";
 
 const benefits = [
   {
