@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import StatsSection from "./components/StatsSection";
 import NumberKeysSection from "./components/NumberKeysSection";
-import SeoServicesSection from "./components/SeoServicesSection";
+import IndustriesShowcaseSection from "./components/IndustriesShowcaseSection";
 import WhyChooseUsSection from "./components/WhyChooseUsSection";
 import ReachmestBenefitsSection from "./components/ReachmestBenefitsSection";
 import WaveGradientButton from "./components/WaveGradientButton";
@@ -76,7 +76,7 @@ export default function App() {
     { label: "Services", href: "#services" },
     { label: "Expertise", href: "#expertise" },
     { label: "Hire Experts", href: "#hire-experts" },
-    { label: "Industries", href: "#industries" },
+    { label: "SEO Services", href: "#seo-services" },
     { label: "Why Reachmest", href: "#why-choose-us" },
   ];
 
@@ -284,8 +284,8 @@ export default function App() {
       {/* ================= SECTION 3: NUMBER KEYS & 3D VISUAL ================= */}
       <NumberKeysSection />
 
-      {/* ================= SECTION 4: SEO SERVICES ================= */}
-      <SeoServicesSection />
+      {/* ================= SECTION 4: PINNED SEO SERVICES SHOWCASE ================= */}
+      <IndustriesShowcaseSection />
 
       {/* ================= SECTION 5: WHY REACHMEST ================= */}
       <WhyChooseUsSection />
