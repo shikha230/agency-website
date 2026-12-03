@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
+  animate,
   useInView,
   useMotionValue,
   useSpring,
@@ -13,25 +14,24 @@ function KeyCounter({ target, suffix = "+" }) {
   const inView = useInView(ref, { once: true, margin: "-40px" });
 
   const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, {
-    damping: 32,
-    stiffness: 95,
-  });
-
   useEffect(() => {
-    if (inView) {
-      motionValue.set(target);
-    }
+    if (!inView) return undefined;
+    motionValue.set(0);
+    const controls = animate(motionValue, target, {
+      duration: 3.5,
+      ease: [0.42, 0, 0.58, 1],
+    });
+    return () => controls.stop();
   }, [inView, motionValue, target]);
 
   useEffect(() => {
-    const unsubscribe = springValue.on("change", (latest) => {
+    const unsubscribe = motionValue.on("change", (latest) => {
       if (ref.current) {
         ref.current.textContent = `${Math.round(latest)}${suffix}`;
       }
     });
     return () => unsubscribe();
-  }, [springValue, suffix]);
+  }, [motionValue, suffix]);
 
   return (
     <span ref={ref} className="tabular-nums">

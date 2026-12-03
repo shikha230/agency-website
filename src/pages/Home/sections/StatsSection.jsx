@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
+  animate,
   useInView,
   useMotionValue,
-  useSpring,
   useMotionTemplate,
 } from "framer-motion";
 
@@ -12,26 +12,25 @@ function AnimatedCounter({ target, prefix = "", suffix = "" }) {
   const inView = useInView(ref, { once: true, margin: "-20px" });
 
   const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, {
-    damping: 30,
-    stiffness: 90,
-  });
-
   useEffect(() => {
-    if (inView) {
-      motionValue.set(target);
-    }
+    if (!inView) return undefined;
+    motionValue.set(0);
+    const controls = animate(motionValue, target, {
+      duration: 3.5,
+      ease: [0.42, 0, 0.58, 1],
+    });
+    return () => controls.stop();
   }, [inView, motionValue, target]);
 
   useEffect(() => {
-    const unsubscribe = springValue.on("change", (latest) => {
+    const unsubscribe = motionValue.on("change", (latest) => {
       if (ref.current) {
         const formatted = Math.round(latest).toLocaleString("en-US");
         ref.current.textContent = `${prefix}${formatted}${suffix}`;
       }
     });
     return () => unsubscribe();
-  }, [springValue, prefix, suffix]);
+  }, [motionValue, prefix, suffix]);
 
   return (
     <span ref={ref} className="tabular-nums">

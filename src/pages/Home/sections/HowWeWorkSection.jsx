@@ -192,7 +192,7 @@ export default function HowWeWorkSection() {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.42em] text-blue-400">
             H O W &nbsp; W E &nbsp; W O R K
           </p>
-          <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h2 className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Our Approach &amp;{" "}
             <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
               Working Process

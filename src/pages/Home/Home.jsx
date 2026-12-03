@@ -3,11 +3,13 @@ import { ArrowUpRight } from "lucide-react";
 import StatsSection from "./sections/StatsSection";
 import NumberKeysSection from "./sections/NumberKeysSection";
 import IndustriesShowcaseSection from "./sections/IndustriesShowcaseSection";
+import HireExpertsShowcase from "./sections/IndustriesShowcase";
 import ExpertiseCapabilities from "./sections/ExpertiseCapabilities";
+// import WhyChooseUsSection from "./sections/WhyChooseUsSection";
+// import ReachmestBenefitsSection from "./sections/ReachmestBenefitsSection";
+// import ReportingProofSection from "./sections/ReportingProofSection";
 import WhyChooseReachmest from "./sections/WhyChooseReachmest";
-import WhyChooseUsSection from "./sections/WhyChooseUsSection";
-import ReachmestBenefitsSection from "./sections/ReachmestBenefitsSection";
-import ReportingProofSection from "./sections/ReportingProofSection";
+import ReachmestComparisonSection from "./sections/ReachmestComparisonSection";
 import HowWeWorkSection from "./sections/HowWeWorkSection";
 import WaveGradientButton from "./sections/WaveGradientButton";
 
@@ -107,11 +109,13 @@ export default function Home() {
       <NumberKeysSection />
       <IndustriesShowcaseSection />
       <ExpertiseCapabilities />
-      <WhyChooseReachmest />
-      <WhyChooseUsSection />
-      <ReachmestBenefitsSection />
-      <ReportingProofSection />
+      {/* <WhyChooseUsSection /> */}
+      {/* <ReachmestBenefitsSection /> */}
+      {/* <ReportingProofSection /> */}
       <HowWeWorkSection />
+      <WhyChooseReachmest />
+      <ReachmestComparisonSection />
+      <HireExpertsShowcase />
     </main>
   );
 }

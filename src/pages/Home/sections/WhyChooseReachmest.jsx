@@ -216,7 +216,7 @@ export default function WhyChooseReachmest() {
         <header className="shrink-0 px-[4vw]">
           <h2
             style={{ textShadow: "0 4px 24px rgba(0, 0, 0, 0.65)" }}
-            className="max-w-[440px] text-left text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]"
+            className="max-w-[1400px] text-left text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]"
           >
             Why Global Brands Choose{" "}
             <span className="text-[#3b82f6]">Reachmest</span>

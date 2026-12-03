@@ -142,7 +142,7 @@ export default function IndustriesShowcaseSection() {
       <div className="industries-showcase__inner">
         <header className="industries-showcase__header">
           <div className="industries-showcase__heading-copy xl:max-w-none">
-            <h2 className="xl:max-w-none xl:whitespace-nowrap xl:text-[clamp(1.5rem,2.1vw,2rem)]">
+            <h2 className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px] xl:max-w-none xl:whitespace-nowrap">
               Comprehensive Digital Marketing &amp; Software Development <span>Services</span>
             </h2>
             <p>Let us help power your business growth with the aid of our AI-driven marketing and software development solutions.</p>

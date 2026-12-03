@@ -256,7 +256,7 @@ export default function ExpertiseCapabilities() {
           <p className="mb-4 text-[.68rem] font-semibold uppercase tracking-[.3em] text-blue-300/70">
             E X P E R T I S E &nbsp; &amp; &nbsp; C A P A B I L I T I E S
           </p>
-          <h2 className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-medium leading-[1.12] tracking-tight sm:text-4xl lg:text-[42px]">
             Our Expertise &amp; <span className="relative inline-block bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:bg-gradient-to-r after:from-blue-400 after:to-cyan-400 after:content-['']">Core Capabilities</span>
           </h2>
           <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
