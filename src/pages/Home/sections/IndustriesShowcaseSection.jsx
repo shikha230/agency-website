@@ -141,8 +141,10 @@ export default function IndustriesShowcaseSection() {
     <section ref={sectionRef} id="seo-services" className="industries-showcase">
       <div className="industries-showcase__inner">
         <header className="industries-showcase__header">
-          <div className="industries-showcase__heading-copy">
-            <h2>Comprehensive Digital Marketing &amp; Software Development Services</h2>
+          <div className="industries-showcase__heading-copy xl:max-w-none">
+            <h2 className="xl:max-w-none xl:whitespace-nowrap xl:text-[clamp(1.5rem,2.1vw,2rem)]">
+              Comprehensive Digital Marketing &amp; Software Development <span>Services</span>
+            </h2>
             <p>Let us help power your business growth with the aid of our AI-driven marketing and software development solutions.</p>
           </div>
           <a className="industries-showcase__pill" href="#seo-service-list">

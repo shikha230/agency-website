@@ -4,6 +4,7 @@ import StatsSection from "./sections/StatsSection";
 import NumberKeysSection from "./sections/NumberKeysSection";
 import IndustriesShowcaseSection from "./sections/IndustriesShowcaseSection";
 import ExpertiseCapabilities from "./sections/ExpertiseCapabilities";
+import WhyChooseReachmest from "./sections/WhyChooseReachmest";
 import WhyChooseUsSection from "./sections/WhyChooseUsSection";
 import ReachmestBenefitsSection from "./sections/ReachmestBenefitsSection";
 import ReportingProofSection from "./sections/ReportingProofSection";
@@ -106,6 +107,7 @@ export default function Home() {
       <NumberKeysSection />
       <IndustriesShowcaseSection />
       <ExpertiseCapabilities />
+      <WhyChooseReachmest />
       <WhyChooseUsSection />
       <ReachmestBenefitsSection />
       <ReportingProofSection />
