@@ -11,71 +11,33 @@ import "./IndustriesShowcase.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const seoServices = [
-  {
-    name: "AI Search Optimization",
-    image: image4,
-    description:
-      "Make your brand easier to find across AI-powered search. We strengthen your content, authority, and structure so the right answers point back to your business.",
-  },
-  {
-    name: "Google Business Profile",
-    image: image1,
-    description:
-      "Show up where local customers are searching. We optimize your business profile, service details, and local signals to turn nearby searches into real enquiries.",
-  },
-  {
-    name: "Technical SEO Audit",
-    image: image3,
-    description:
-      "Find and fix the technical issues holding your website back. We review crawlability, site speed, indexation, and structure, then give you a clear plan to improve.",
-  },
-  {
-    name: "SEO Analysis",
-    image: image2,
-    description:
-      "Understand what is driving your organic performance. We uncover keyword opportunities, benchmark competitors, and turn your data into practical next steps.",
-  },
-  {
-    name: "SEO Consulting",
-    image: image5,
-    description:
-      "Get experienced SEO guidance shaped around your goals. We work alongside your team to prioritize opportunities and build a strategy you can put into action.",
-  },
-  {
-    name: "SEO Copywriting",
-    image: image4,
-    description:
-      "Publish useful, search-focused content that sounds like your brand. Our writers balance clear answers for readers with the structure search engines understand.",
-  },
-  {
-    name: "Blogging Services",
-    image: image2,
-    description:
-      "Build steady organic reach with a consistent flow of valuable articles. From topic research to polished drafts, we make content production easier to scale.",
-  },
-  {
-    name: "Link Building",
-    image: image3,
-    description:
-      "Earn relevant links that support your authority and long-term visibility. We focus on thoughtful outreach and quality placements that make sense for your business.",
-  },
-  {
-    name: "Digital PR",
-    image: image1,
-    description:
-      "Put your expertise in front of the right audiences. We shape compelling stories and campaigns that can earn meaningful coverage, attention, and links.",
-  },
-  {
-    name: "Website Migration",
-    image: image5,
-    description:
-      "Website migration covers any move to a new domain, platform, host or design, planned so your organic traffic moves with you. It can be the riskiest thing you do for your SEO: one missed redirect can erase rankings that took years to build. Our SEO and web development teams map every old URL to its new one, set up redirects and canonical tags, keep your valuable permalinks and update Google Search Console. After launch we check rankings and traffic so you can make the switch knowing exactly what changed.",
-  },
+const digitalMarketingServices = [
+  { name: "Digital Marketing", image: image1, description: "Gain more customers online with our comprehensive digital marketing solutions including SEO, performance marketing, website development, social media marketing and content marketing. We create and employ intelligent AI-powered strategies that are tailored to our clients' needs and budgets.", cta: "Accelerate Business Growth" },
+  { name: "Search Engine Optimization (SEO)", image: image4, description: "Fine tune your site for optimal performance and better rankings with the help of our expert SEO team at Reachmest. Get started today to gain more customers organically.", cta: "Boost Your Visibility" },
+  { name: "AI Marketing", image: image2, description: "Take your marketing to the next level with smart solutions for research, content and automation as well as gain valuable insights for your campaigns. We provide intelligent strategies that help you stay ahead of the competition.", cta: "Unlock Your AI Advantage" },
+  { name: "AI Search Optimization", image: image4, description: "Optimize your content to enhance your brand's visibility on AI-powered search platforms. Provide the right information and utilize structured data to improve your search presence.", cta: "Boost Your AI Visibility" },
+  { name: "Performance Marketing", image: image3, description: "Gain a competitive edge in the marketplace with winning ads and campaigns powered by AI.", cta: "Maximize Your ROI" },
+  { name: "Content Marketing", image: image5, description: "Blog away the competition with our comprehensive and intelligent AI-powered content marketing solutions.", cta: "Make Your Content Count" },
+  { name: "Social Media Marketing", image: image1, description: "Increase your brand presence across all major social media channels by crafting compelling content with us. We help raise brand awareness and develop quality leads.", cta: "Amplify Your Brand" },
+  { name: "Conversion Rate Optimization (CRO)", image: image3, description: "Increase the number of customers from your website by using our conversion rate optimization. We improve your site's user experience and increase the number of leads and sales.", cta: "Increase Your Conversions" },
+  { name: "Marketing Automation", image: image2, description: "By using our strategic and result-driven AI marketing automation tool, we help you to automate all the work of digital marketing including SEO, and content writing.", cta: "Automate Your Workflow" },
+  { name: "White Label Digital Marketing", image: image5, description: "Build your client base by using our digital marketing services, which include SEO and content, social media and advertisement services, all under your brand.", cta: "Scale Your Agency" },
 ];
 
-const FOCUS_RATIO = 0.34;
-const PIN_VH_PER_SERVICE = 0.68;
+const developmentServices = [
+  { name: "Web Development", image: image1, description: "Build your high-performing website using cutting-edge technology and modern design to deliver a seamless, and engaging user experience.", cta: "Elevate Your Website" },
+  { name: "Application Development", image: image2, description: "Build intelligent apps with us to improve your business' workflows and processes. Leverage the latest technology to deliver a seamless, intuitive, and an engaging user experience.", cta: "Bring Your App to Life" },
+  { name: "Software Development", image: image3, description: "We develop scalable and reliable software solutions that fit your business needs. Using state-of-the-art technology, we can help you streamline operations and achieve increased productivity.", cta: "Develop Your Software" },
+  { name: "IoT Application Development", image: image4, description: "Link devices, systems and applications using intelligent IoT solutions. Monitor everything in real time and increase efficiency using connected solutions.", cta: "Link Your Business" },
+  { name: "DevOps", image: image5, description: "Faster and more efficient software development and deployment with streamlined DevOps practices. Increased collaboration and automation in order to build reliable systems.", cta: "Accelerate Your Development" },
+  { name: "AI Development", image: image2, description: "Revolutionize business operations with intelligent AI solutions. Benefit from machine learning, automation and advanced AI technologies to make smarter decisions.", cta: "Learn More About AI Solutions" },
+  { name: "White-Label Software Development", image: image3, description: "Increase your services by providing your clients with custom software solutions under your brand. Expand your portfolio, reach more customers and develop your business without handling the whole development process.", cta: "Develop Your Software Business" },
+];
+
+const categories = {
+  marketing: { label: "Digital Marketing", services: digitalMarketingServices },
+  development: { label: "Development", services: developmentServices },
+};
 
 export default function IndustriesShowcaseSection() {
   const sectionRef = useRef(null);
@@ -84,14 +46,16 @@ export default function IndustriesShowcaseSection() {
   const scrollTriggerRef = useRef(null);
   const activeIndexRef = useRef(0);
   const descriptionRef = useRef(null);
+  const [category, setCategory] = useState("marketing");
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeService = seoServices[activeIndex];
+  const services = categories[category].services;
+  const activeService = services[activeIndex];
 
   const activate = useCallback((nextIndex) => {
-    const safeIndex = Math.max(0, Math.min(seoServices.length - 1, nextIndex));
+    const safeIndex = Math.max(0, Math.min(categories[category].services.length - 1, nextIndex));
     activeIndexRef.current = safeIndex;
     setActiveIndex(safeIndex);
-  }, []);
+  }, [category]);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -105,32 +69,27 @@ export default function IndustriesShowcaseSection() {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         const itemStep = () => (window.innerWidth < 768 ? 54 : 68);
         const listOffset = (index) => {
-          const focusLine = listWindow.clientHeight * FOCUS_RATIO;
+          const focusLine = listWindow.clientHeight * 0.34;
           return focusLine - itemStep() * (index + 0.5);
         };
-
-        const tween = gsap.fromTo(
-          list,
-          { y: () => listOffset(0) },
-          {
-            y: () => listOffset(seoServices.length - 1),
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: () => `+=${window.innerHeight * seoServices.length * PIN_VH_PER_SERVICE}`,
-              pin: true,
-              scrub: true,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                const nextIndex = Math.round(self.progress * (seoServices.length - 1));
-                if (nextIndex !== activeIndexRef.current) activate(nextIndex);
-              },
+        const serviceCount = categories[category].services.length;
+        const tween = gsap.fromTo(list, { y: () => listOffset(0) }, {
+          y: () => listOffset(serviceCount - 1),
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => `+=${window.innerHeight * serviceCount * 0.68}`,
+            pin: true,
+            scrub: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const nextIndex = Math.round(self.progress * (serviceCount - 1));
+              if (nextIndex !== activeIndexRef.current) activate(nextIndex);
             },
           },
-        );
-
+        });
         scrollTriggerRef.current = tween.scrollTrigger;
         return () => {
           scrollTriggerRef.current = null;
@@ -146,20 +105,17 @@ export default function IndustriesShowcaseSection() {
 
       return () => media.revert();
     }, section);
-
     return () => context.revert();
-  }, [activate]);
+  }, [activate, category]);
 
   useLayoutEffect(() => {
     const node = descriptionRef.current;
     if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const tween = gsap.fromTo(
-      node,
-      { autoAlpha: 0, y: 10 },
-      { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out", clearProps: "all" },
-    );
+    const tween = gsap.fromTo(node, { autoAlpha: 0, y: 10 }, {
+      autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out", clearProps: "all",
+    });
     return () => tween.kill();
-  }, [activeIndex]);
+  }, [activeIndex, category]);
 
   const handleServiceClick = (index) => {
     const trigger = scrollTriggerRef.current;
@@ -167,12 +123,18 @@ export default function IndustriesShowcaseSection() {
       activate(index);
       return;
     }
-
-    const progress = index / (seoServices.length - 1);
+    const progress = index / (services.length - 1);
     window.scrollTo({
       top: trigger.start + (trigger.end - trigger.start) * progress,
       behavior: "smooth",
     });
+  };
+
+  const selectCategory = (nextCategory) => {
+    if (nextCategory === category) return;
+    setCategory(nextCategory);
+    activeIndexRef.current = 0;
+    setActiveIndex(0);
   };
 
   return (
@@ -180,26 +142,35 @@ export default function IndustriesShowcaseSection() {
       <div className="industries-showcase__inner">
         <header className="industries-showcase__header">
           <div className="industries-showcase__heading-copy">
-            <h2>Comprehensive SEO services, <span>so no opportunity is missed.</span></h2>
-            <p>Get peace of mind knowing that with Reachmest as your SEO partner, every part of your SEO is handled: strategy, technical work, content and links, or SEO consulting when your own team does the work.</p>
+            <h2>Comprehensive Digital Marketing &amp; Software Development Services</h2>
+            <p>Let us help power your business growth with the aid of our AI-driven marketing and software development solutions.</p>
           </div>
           <a className="industries-showcase__pill" href="#seo-service-list">
-            Explore SEO Services <ArrowUpRight size={16} aria-hidden="true" />
+            Explore Services <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </header>
 
-        <div className="industries-showcase__grid">
+        <div className="industries-showcase__tabs" role="tablist" aria-label="Service categories">
+          {Object.entries(categories).map(([key, value]) => (
+            <button
+              key={key}
+              id={`services-tab-${key}`}
+              type="button"
+              role="tab"
+              aria-selected={category === key}
+              aria-controls="services-panel"
+              className={`industries-showcase__tab${category === key ? " is-active" : ""}`}
+              onClick={() => selectCategory(key)}
+            >
+              {value.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="industries-showcase__grid" id="services-panel" role="tabpanel" aria-labelledby={`services-tab-${category}`}>
           <div className="industries-showcase__image-wrap" aria-label={`${activeService.name} service image`}>
-            {seoServices.map((service, index) => (
-              <img
-                key={service.name}
-                src={service.image}
-                alt="Reachmest team collaborating"
-                aria-hidden={activeIndex !== index}
-                loading="eager"
-                decoding="async"
-                className={`industries-showcase__image${activeIndex === index ? " is-active" : ""}`}
-              />
+            {services.map((service, index) => (
+              <img key={service.name} src={service.image} alt="Reachmest team collaborating" aria-hidden={activeIndex !== index} loading="eager" decoding="async" className={`industries-showcase__image${activeIndex === index ? " is-active" : ""}`} />
             ))}
           </div>
 
@@ -207,8 +178,7 @@ export default function IndustriesShowcaseSection() {
             <div className="industries-showcase__list-window" ref={listWindowRef}>
               <span className="industries-showcase__focus-line" aria-hidden="true" />
               <ul className="industries-showcase__list" id="seo-service-list" ref={listRef}>
-                {seoServices.map((service, index) => {
-                  const distance = Math.abs(index - activeIndex);
+                {services.map((service, index) => {
                   const isActive = index === activeIndex;
                   return (
                     <li className="industries-showcase__item" key={service.name}>
@@ -216,7 +186,7 @@ export default function IndustriesShowcaseSection() {
                         type="button"
                         aria-current={isActive ? "true" : undefined}
                         className={`industries-showcase__industry${isActive ? " is-active" : ""}`}
-                        style={{ opacity: Math.max(0.26, 1 - distance * 0.24) }}
+                        style={{ opacity: Math.max(0.26, 1 - Math.abs(index - activeIndex) * 0.24) }}
                         onClick={() => handleServiceClick(index)}
                       >
                         {service.name}
@@ -229,11 +199,11 @@ export default function IndustriesShowcaseSection() {
           </div>
 
           <div className="industries-showcase__details" aria-live="polite">
-            <div key={activeService.name} ref={descriptionRef}>
+            <div key={`${category}-${activeService.name}`} ref={descriptionRef}>
               <h3 className="industries-showcase__service-title">{activeService.name}</h3>
               <p className="industries-showcase__description">{activeService.description}</p>
               <a className="industries-showcase__pill industries-showcase__pill--more" href="#contact">
-                Know More <ArrowUpRight size={16} aria-hidden="true" />
+                {activeService.cta} <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
           </div>
