@@ -11,6 +11,7 @@ import ExpertiseCapabilities from "./sections/ExpertiseCapabilities";
 import WhyChooseReachmest from "./sections/WhyChooseReachmest";
 import ReachmestComparisonSection from "./sections/ReachmestComparisonSection";
 import HowWeWorkSection from "./sections/HowWeWorkSection";
+import WhySwitchToReachmestSection from "./sections/WhySwitchToReachmestSection";
 import WaveGradientButton from "./sections/WaveGradientButton";
 
 const fadeUpVariant = {
@@ -116,6 +117,7 @@ export default function Home() {
       <WhyChooseReachmest />
       <ReachmestComparisonSection />
       <HireExpertsShowcase />
+      <WhySwitchToReachmestSection />
     </main>
   );
 }
