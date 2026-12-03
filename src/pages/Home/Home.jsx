@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import StatsSection from "./sections/StatsSection";
 import NumberKeysSection from "./sections/NumberKeysSection";
 import IndustriesShowcaseSection from "./sections/IndustriesShowcaseSection";
+import ExpertiseCapabilities from "./sections/ExpertiseCapabilities";
 import WhyChooseUsSection from "./sections/WhyChooseUsSection";
 import ReachmestBenefitsSection from "./sections/ReachmestBenefitsSection";
 import ReportingProofSection from "./sections/ReportingProofSection";
@@ -103,6 +104,7 @@ export default function Home() {
       <StatsSection />
       <NumberKeysSection />
       <IndustriesShowcaseSection />
+      <ExpertiseCapabilities />
       <WhyChooseUsSection />
       <ReachmestBenefitsSection />
       <ReportingProofSection />
