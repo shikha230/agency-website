@@ -34,7 +34,7 @@ export default function SiteLayout() {
   });
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#02040a] text-white selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen overflow-x-clip bg-[#02040a] text-white selection:bg-blue-600 selection:text-white">
       <motion.div
         aria-hidden="true"
         style={{ scaleX: smoothProgress }}

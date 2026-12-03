@@ -7,6 +7,7 @@ import ExpertiseCapabilities from "./sections/ExpertiseCapabilities";
 import WhyChooseUsSection from "./sections/WhyChooseUsSection";
 import ReachmestBenefitsSection from "./sections/ReachmestBenefitsSection";
 import ReportingProofSection from "./sections/ReportingProofSection";
+import HowWeWorkSection from "./sections/HowWeWorkSection";
 import WaveGradientButton from "./sections/WaveGradientButton";
 
 const fadeUpVariant = {
@@ -108,6 +109,7 @@ export default function Home() {
       <WhyChooseUsSection />
       <ReachmestBenefitsSection />
       <ReportingProofSection />
+      <HowWeWorkSection />
     </main>
   );
 }
