@@ -12,6 +12,10 @@ import WhyChooseReachmest from "./sections/WhyChooseReachmest";
 import ReachmestComparisonSection from "./sections/ReachmestComparisonSection";
 import HowWeWorkSection from "./sections/HowWeWorkSection";
 import WhySwitchToReachmestSection from "./sections/WhySwitchToReachmestSection";
+import IndustriesWeServeSection from "./sections/IndustriesWeServeSection";
+import ClientsTestimonialsSection from "./sections/ClientsTestimonialsSection";
+import FaqSection from "./sections/FaqSection";
+import FlexibleHiringCtaSection from "./sections/FlexibleHiringCtaSection";
 import WaveGradientButton from "./sections/WaveGradientButton";
 
 const fadeUpVariant = {
@@ -118,6 +122,10 @@ export default function Home() {
       <WhySwitchToReachmestSection />
       <ReachmestComparisonSection />
       <HireExpertsShowcase />
+      <IndustriesWeServeSection />
+      <ClientsTestimonialsSection />
+      <FaqSection />
+      <FlexibleHiringCtaSection />
     </main>
   );
 }
