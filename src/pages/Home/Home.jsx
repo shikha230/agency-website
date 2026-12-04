@@ -115,9 +115,9 @@ export default function Home() {
       {/* <ReportingProofSection /> */}
       <HowWeWorkSection />
       <WhyChooseReachmest />
+      <WhySwitchToReachmestSection />
       <ReachmestComparisonSection />
       <HireExpertsShowcase />
-      <WhySwitchToReachmestSection />
     </main>
   );
 }
