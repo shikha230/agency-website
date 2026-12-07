@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cta-blue: #0d7ff5;
+  --animate-underline-draw: underline-draw 4.5s ease-in-out 0.2s forwards;
+
+  @keyframes underline-draw {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+@layer utilities {
+  @media (hover: hover) and (pointer: fine) {
+    .blue-backlight:hover {
+      filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.24)) drop-shadow(0 0 28px rgba(37, 99, 235, 0.12));
+    }
+  }
+}
+
 :root {
   --font-body: "Proxima Nova", "Avenir Next", Avenir, Arial, sans-serif;
   --font-heading: HelveticaNowDisplay, "HelveticaNowDisplay Fallback", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";

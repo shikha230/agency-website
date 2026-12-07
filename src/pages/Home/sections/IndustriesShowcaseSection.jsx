@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import CtaArrow from "../../../components/CtaArrow";
+import UnderlineText from "../../../components/UnderlineText";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import image1 from "../../../assets/image (1).jpg";
@@ -70,7 +71,7 @@ export default function IndustriesShowcaseSection() {
         const itemStep = () => (window.innerWidth < 768 ? 54 : 68);
         const listOffset = (index) => {
           const focusLine = listWindow.clientHeight * 0.34;
-          return focusLine - itemStep() * (index + 0.5);
+          return focusLine + itemStep() / 2 + 4 - itemStep() * (index + 0.5);
         };
         const serviceCount = categories[category].services.length;
         const tween = gsap.fromTo(list, { y: () => listOffset(0) }, {
@@ -142,14 +143,12 @@ export default function IndustriesShowcaseSection() {
       <div className="industries-showcase__inner">
         <header className="industries-showcase__header">
           <div className="industries-showcase__heading-copy xl:max-w-none">
-            <h2 className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px] xl:max-w-none xl:whitespace-nowrap">
-              Comprehensive Digital Marketing &amp; Software Development <span>Services</span>
+            <h2 className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px] xl:max-w-none">
+              Comprehensive Digital Marketing &amp;<br />
+              Software Development <UnderlineText>Services</UnderlineText>
             </h2>
             <p>Let us help power your business growth with the aid of our AI-driven marketing and software development solutions.</p>
           </div>
-          <a className="industries-showcase__pill" href="#seo-service-list">
-            Explore Services <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
         </header>
 
         <div className="industries-showcase__tabs" role="tablist" aria-label="Service categories">
@@ -170,7 +169,7 @@ export default function IndustriesShowcaseSection() {
         </div>
 
         <div className="industries-showcase__grid" id="services-panel" role="tabpanel" aria-labelledby={`services-tab-${category}`}>
-          <div className="industries-showcase__image-wrap" aria-label={`${activeService.name} service image`}>
+          <div className="industries-showcase__image-wrap blue-backlight transition-[filter] duration-300 motion-reduce:transition-none" aria-label={`${activeService.name} service image`}>
             {services.map((service, index) => (
               <img key={service.name} src={service.image} alt="Reachmest team collaborating" aria-hidden={activeIndex !== index} loading="eager" decoding="async" className={`industries-showcase__image${activeIndex === index ? " is-active" : ""}`} />
             ))}
@@ -204,9 +203,9 @@ export default function IndustriesShowcaseSection() {
             <div key={`${category}-${activeService.name}`} ref={descriptionRef}>
               <h3 className="industries-showcase__service-title">{activeService.name}</h3>
               <p className="industries-showcase__description">{activeService.description}</p>
-              <a className="industries-showcase__pill industries-showcase__pill--more" href="#contact">
-                {activeService.cta} <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              <CtaArrow href="#contact" variant="dark">
+                {activeService.cta}
+              </CtaArrow>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { COUNT_UP_DURATION } from "../../../constants/animationDurations";
 import {
   motion,
   animate,
@@ -16,7 +17,7 @@ function AnimatedCounter({ target, prefix = "", suffix = "" }) {
     if (!inView) return undefined;
     motionValue.set(0);
     const controls = animate(motionValue, target, {
-      duration: 3.5,
+      duration: COUNT_UP_DURATION,
       ease: [0.42, 0, 0.58, 1],
     });
     return () => controls.stop();

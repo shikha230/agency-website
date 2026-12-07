@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import UnderlineText from "../../../components/UnderlineText";
 import { Check, X } from "lucide-react";
 
 const standardReports = [
@@ -53,7 +54,7 @@ export default function ReportingProofSection() {
           <h2 className="text-[28px] font-semibold leading-[1.2] tracking-tight sm:text-[32px]">
             Agencies sell clicks and leads.
             <br />
-            <span className="bg-gradient-to-r from-[#4da4f4] to-[#28c4dc] bg-clip-text text-transparent">We show you what they earned you.</span>
+            <UnderlineText className="bg-gradient-to-r from-[#4da4f4] to-[#28c4dc] bg-clip-text text-transparent">We show you what they earned you.</UnderlineText>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-[1.65] text-[#aeb9c6] sm:text-[15px]">
             A monthly report full of impressions does not tell you if the phone rang or the sale closed. Reachmest&apos;s Client Hub follows each lead from the ad or search result to the call, the form, and, where you track it, the revenue.
@@ -65,7 +66,7 @@ export default function ReportingProofSection() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.14 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="grid overflow-hidden rounded-2xl border border-white/10 bg-[#071827] shadow-[0_20px_55px_rgba(0,0,0,0.28)] md:grid-cols-[0.9fr_1.2fr]"
+          className="blue-backlight transition-[filter] duration-300 motion-reduce:transition-none grid overflow-hidden rounded-2xl border border-white/10 bg-[#071827] shadow-[0_20px_55px_rgba(0,0,0,0.28)] md:grid-cols-[0.9fr_1.2fr]"
         >
           <div className="bg-[#082b45] p-5 sm:p-7">
             <h3 className="mb-4 text-sm font-semibold text-slate-200">What most agencies report:</h3>

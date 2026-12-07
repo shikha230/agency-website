@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import UnderlineText from "../../../components/UnderlineText";
 
 const agencyPoints = [
   ["Disconnected Teams", "Marketing and Development Teams work independently, and sometimes against each other."],
@@ -38,11 +39,11 @@ function Mark({ positive }) {
   );
 }
 
-function ComparisonPanel({ title, points, positive, visible }) {
+function ComparisonPanel({ title, points, positive, visible, activeHeading, onHeadingClick }) {
   return (
-    <article className={`relative flex h-full flex-col overflow-hidden rounded-[28px] border p-5 transition-[transform,border-color,background-color,box-shadow] duration-500 sm:p-7 lg:p-8 ${positive ? "border-blue-400/25 bg-[#0b1220] shadow-[0_0_48px_rgba(37,99,235,.16)] hover:border-cyan-300/45 hover:shadow-[0_0_56px_rgba(37,99,235,.24)]" : "border-white/[.08] bg-[#101116] hover:border-rose-300/20 hover:bg-[#13151c]"} ${visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"} motion-reduce:translate-y-0 motion-reduce:transition-none motion-reduce:opacity-100`}>
+    <article className={`blue-backlight relative flex h-full flex-col overflow-hidden rounded-[28px] border p-5 transition-[transform,border-color,background-color,box-shadow,filter] duration-500 sm:p-7 lg:p-8 ${positive ? "border-blue-400/25 bg-[#0b1220] shadow-[0_0_48px_rgba(37,99,235,.16)] hover:border-cyan-300/45 hover:shadow-[0_0_56px_rgba(37,99,235,.24)]" : "border-white/[.08] bg-[#101116] hover:border-rose-300/20 hover:bg-[#13151c]"} ${visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"} motion-reduce:translate-y-0 motion-reduce:transition-none motion-reduce:opacity-100`}>
       {positive && <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 size-72 rounded-full bg-blue-500/25 blur-[100px] motion-safe:animate-[pulse_6s_ease-in-out_infinite] motion-reduce:animate-none" />}
-      <header className="relative z-[1] border-b border-white/10 pb-5 sm:pb-6">
+      <header className="relative z-[1] border-b border-white/10 pb-4 sm:pb-5">
         <div className="mb-3 flex items-center gap-2">
           <span className={`h-1.5 w-1.5 rounded-full ${positive ? "bg-cyan-300 shadow-[0_0_12px_rgba(34,211,238,.7)]" : "bg-rose-300/70"}`} />
           <p className={`m-0 text-[.65rem] font-semibold uppercase tracking-[.22em] ${positive ? "text-cyan-200/75" : "text-rose-200/65"}`}>
@@ -52,17 +53,47 @@ function ComparisonPanel({ title, points, positive, visible }) {
         <h3 className="m-0 text-xl font-semibold leading-tight tracking-tight text-white sm:text-2xl">{title}</h3>
       </header>
 
-      <ul className="relative z-[1] m-0 grid flex-1 list-none grid-cols-1 gap-0 p-0 pt-2">
+      <ul className="relative z-[1] m-0 grid flex-1 list-none grid-cols-1 gap-0 p-0 pt-1">
         {points.map(([label, description], index) => (
           <li
             key={label}
             style={{ transitionDelay: visible ? `${100 + index * 65}ms` : "0ms" }}
-            className={`group flex gap-3 border-b border-white/[.055] py-3.5 transition-[transform,opacity,background-color] duration-500 hover:-translate-y-0.5 hover:bg-white/[.025] motion-reduce:translate-x-0 motion-reduce:transition-none ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"} motion-reduce:translate-y-0 motion-reduce:opacity-100 last:border-b-0 sm:gap-3.5 sm:py-4`}
+            className={`group flex gap-3 border-b border-white/[.055] py-2.5 transition-[transform,opacity,background-color] duration-500 hover:-translate-y-0.5 hover:bg-white/[.025] motion-reduce:translate-x-0 motion-reduce:transition-none ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"} motion-reduce:translate-y-0 motion-reduce:opacity-100 last:border-b-0 sm:gap-3.5 sm:py-3`}
           >
             <Mark positive={positive} />
-            <p className="m-0 text-[.82rem] leading-[1.6] text-slate-300 sm:text-sm">
-              <span className="font-semibold text-slate-100">{label}:</span> {description}
-            </p>
+            <div className="min-w-0 flex-1">
+              <button
+                type="button"
+                aria-expanded={activeHeading === label}
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "touch") onHeadingClick(label, "open");
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType !== "touch") onHeadingClick(label, "close");
+                }}
+                onClick={(event) => {
+                  if (
+                    event.detail === 0 ||
+                    event.nativeEvent.pointerType === "touch" ||
+                    window.matchMedia("(hover: none)").matches
+                  ) {
+                    onHeadingClick(label);
+                  }
+                }}
+                className={`w-full cursor-pointer border-0 bg-transparent p-0 text-left text-[.82rem] leading-[1.6] sm:text-sm ${activeHeading === label ? "text-white" : "text-slate-100"}`}
+              >
+                <span className="font-semibold">{label}</span>
+              </button>
+              <div
+                aria-hidden={activeHeading !== label}
+                className="grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none"
+                style={{ gridTemplateRows: activeHeading === label ? "1fr" : "0fr", opacity: activeHeading === label ? 1 : 0 }}
+              >
+                <div className="overflow-hidden">
+                  <p className="m-0 pt-1 text-[.82rem] leading-[1.6] text-slate-300 sm:text-sm">{description}</p>
+                </div>
+              </div>
+            </div>
           </li>
         ))}
       </ul>
@@ -73,6 +104,15 @@ function ComparisonPanel({ title, points, positive, visible }) {
 export default function ReachmestComparisonSection() {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
+  const [activeHeading, setActiveHeading] = useState(null);
+
+  const handleHeadingClick = (label, action = "toggle") => {
+    setActiveHeading((current) => {
+      if (action === "open") return label;
+      if (action === "close") return current === label ? null : current;
+      return current === label ? null : label;
+    });
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -90,16 +130,16 @@ export default function ReachmestComparisonSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative isolate overflow-hidden bg-[#05070d] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section ref={sectionRef} className="relative isolate overflow-hidden bg-[#05070d] px-4 py-10 text-white sm:px-6 sm:py-12 lg:px-8 lg:py-14">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[38%] -z-10 h-[34rem] w-[min(1100px,100vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(37,99,235,.16),transparent_68%)]" />
 
       <div className="mx-auto w-full max-w-7xl">
-        <header className={`mx-auto mb-9 max-w-4xl text-center transition-[transform,opacity] duration-700 ease-[cubic-bezier(.22,1,.36,1)] sm:mb-12 ${visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"} motion-reduce:translate-y-0 motion-reduce:transition-none motion-reduce:opacity-100`}>
-          <p className="mb-4 text-[.66rem] font-semibold uppercase tracking-[.32em] text-blue-300/70">
-            T H E &nbsp; D I F F E R E N C E &nbsp; M A T T E R S
+        <header className={`mx-auto mb-7 max-w-4xl text-center transition-[transform,opacity] duration-700 ease-[cubic-bezier(.22,1,.36,1)] sm:mb-9 ${visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"} motion-reduce:translate-y-0 motion-reduce:transition-none motion-reduce:opacity-100`}>
+          <p className="mb-4 text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
+            The Difference Matters
           </p>
           <h2 className="text-3xl font-medium leading-[1.12] tracking-tight sm:text-4xl lg:text-[42px]">
-            Reachmest vs. Other Agencies: <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">A Results-Driven Comparison</span>
+            Reachmest vs. Other Agencies: <UnderlineText className="whitespace-nowrap bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">A Results-Driven Comparison</UnderlineText>
           </h2>
           <p className="mx-auto mb-0 mt-5 max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">
             <span className="mb-2 block text-base font-medium text-white sm:text-lg">We aim to break the marketing mould and support your business growth with more than clicks.</span>
@@ -113,12 +153,16 @@ export default function ReachmestComparisonSection() {
             points={agencyPoints}
             positive={false}
             visible={visible}
+            activeHeading={activeHeading}
+            onHeadingClick={handleHeadingClick}
           />
           <ComparisonPanel
             title="What You Can Expect From Reachmest"
             points={reachmestPoints}
             positive
             visible={visible}
+            activeHeading={activeHeading}
+            onHeadingClick={handleHeadingClick}
           />
         </div>
       </div>

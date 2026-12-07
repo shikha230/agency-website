@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import UnderlineText from "../../../components/UnderlineText";
 import {
   motion,
   useMotionValue,
@@ -24,8 +25,6 @@ import step6Image from "../../../assets/how-we-work/step-6-grow.jpg";
 
 const steps = [
   {
-    number: "01",
-    label: "Step 1",
     title: "Discover & Understand",
     description:
       "In this step we get to know your business, including your competition, services, audience and business priorities.",
@@ -33,8 +32,6 @@ const steps = [
     icon: Compass,
   },
   {
-    number: "02",
-    label: "Step 2",
     title: "Research & Analyze",
     description:
       "We look at the market, your competitors, search engine demand and your existing digital performance.",
@@ -42,8 +39,6 @@ const steps = [
     icon: FileSearch,
   },
   {
-    number: "03",
-    label: "Step 3",
     title: "Plan & Strategies",
     description:
       "With your priorities in mind, we create a detailed, time-based plan outlining recommended activities and goals.",
@@ -51,8 +46,6 @@ const steps = [
     icon: Map,
   },
   {
-    number: "04",
-    label: "Step 4",
     title: "Execute & Implement",
     description:
       "We do what’s agreed upon, whether that’s building and customizing software, improving your existing site, or doing marketing activities.",
@@ -60,8 +53,6 @@ const steps = [
     icon: Rocket,
   },
   {
-    number: "05",
-    label: "Step 5",
     title: "Monitor & Optimize",
     description:
       "We look at the data and evaluate the impact of our work.",
@@ -69,8 +60,6 @@ const steps = [
     icon: BarChart3,
   },
   {
-    number: "06",
-    label: "Step 6",
     title: "Report & Grow",
     description:
       "We explain our findings and plan the next steps to ensure continual progress.",
@@ -189,14 +178,14 @@ export default function HowWeWorkSection() {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto mb-16 max-w-3xl text-center lg:mb-20"
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.42em] text-blue-400">
-            H O W &nbsp; W E &nbsp; W O R K
+          <p className="mb-3 text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
+            How We Work
           </p>
           <h2 className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Our Approach &amp;{" "}
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+            <UnderlineText className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
               Working Process
-            </span>
+            </UnderlineText>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
             To achieve your goals, we align marketing efforts and software
@@ -211,7 +200,7 @@ export default function HowWeWorkSection() {
             <div className="sticky top-28 flex flex-col items-center justify-center py-4">
               <motion.div
                 style={{ rotate: boxRotate, scale: boxScale }}
-                className="relative aspect-square w-full max-w-[330px] overflow-hidden rounded-2xl border border-white/15 bg-[#071124] shadow-[0_24px_60px_rgba(2,6,23,0.85)]"
+                className="blue-backlight transition-[filter] duration-300 motion-reduce:transition-none relative aspect-square w-full max-w-[330px] overflow-hidden rounded-2xl border border-white/15 bg-[#071124] shadow-[0_24px_60px_rgba(2,6,23,0.85)]"
               >
                 <motion.div
                   style={{ rotate: innerCounterRotate }}
@@ -219,7 +208,7 @@ export default function HowWeWorkSection() {
                 >
                   {steps.map((step, idx) => (
                     <img
-                      key={step.number}
+                      key={step.title}
                       src={step.image}
                       alt={step.title}
                       className={`absolute h-[145%] w-[145%] max-w-none object-cover transition-opacity duration-500 ${
@@ -234,15 +223,6 @@ export default function HowWeWorkSection() {
                 />
               </motion.div>
 
-              <div className="mt-6 flex items-center gap-3 rounded-full border border-blue-500/30 bg-blue-950/40 px-4 py-2 backdrop-blur-md">
-                <span className="text-xs font-bold tracking-wider text-cyan-300">
-                  {activeStep.label.toUpperCase()}
-                </span>
-                <span className="h-3 w-px bg-white/20" />
-                <span className="text-xs font-medium text-slate-200">
-                  {activeStep.title}
-                </span>
-              </div>
             </div>
           </div>
 
@@ -310,7 +290,7 @@ export default function HowWeWorkSection() {
 
               return (
                 <article
-                  key={step.number}
+                  key={step.title}
                   ref={(el) => {
                     cardRefs.current[index] = el;
                   }}
@@ -319,7 +299,7 @@ export default function HowWeWorkSection() {
                     top: `${104 + index * 12}px`,
                     zIndex: index + 1,
                   }}
-                  className={`min-h-[190px] rounded-2xl border p-6 shadow-[0_-16px_40px_rgba(2,4,10,0.92)] transition-colors duration-300 sm:min-h-[210px] sm:p-8 ${
+                  className={`blue-backlight min-h-[190px] rounded-2xl border p-6 shadow-[0_-16px_40px_rgba(2,4,10,0.92)] transition-[color,background-color,border-color,text-decoration-color,fill,stroke,filter] duration-300 motion-reduce:transition-none sm:min-h-[210px] sm:p-8 ${
                     isFinalMerged
                       ? "border-cyan-400/75 bg-gradient-to-br from-[#081736] via-[#061128] to-[#082032] shadow-[0_-12px_40px_rgba(2,4,10,0.92),0_0_36px_rgba(34,211,238,0.18)]"
                       : isActive
@@ -328,8 +308,7 @@ export default function HowWeWorkSection() {
                   }`}
                 >
                   <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
-                    {/* Left Number & Step Label (Serviots Style) */}
-                    <div className="flex shrink-0 items-center justify-between sm:flex-col sm:items-start sm:gap-2">
+                    <div className="flex shrink-0 items-center sm:items-start">
                       <span
                         className={`text-3xl font-light tracking-tight sm:text-4xl ${
                           isFinalMerged
@@ -339,26 +318,14 @@ export default function HowWeWorkSection() {
                               : "text-blue-400/80"
                         }`}
                       >
-                        {step.number}
-                      </span>
-                      <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-                          isFinalMerged
-                            ? "bg-cyan-400/20 text-cyan-300 ring-1 ring-cyan-400/50"
-                            : isActive
-                              ? "bg-blue-500/20 text-blue-300 ring-1 ring-blue-400/40"
-                              : "bg-white/5 text-slate-400"
-                        }`}
-                      >
-                        {step.label}
+                        {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
 
-                    {/* Card Content */}
                     <div className="flex-1">
                       <div className="flex items-start justify-between gap-4">
                         <h3 className="text-xl font-medium tracking-tight text-white sm:text-2xl">
-                          {step.number}.{step.title}
+                          {step.title}
                         </h3>
                         <span
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import UnderlineText from "../../../components/UnderlineText";
 import {
   Blocks,
   Boxes,
@@ -49,7 +50,7 @@ export default function WhyChooseUsSection() {
         >
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-blue-400">Why Reachmest</p>
           <h2 className="text-[28px] font-semibold leading-[1.2] tracking-tight sm:text-[32px]">
-            Why Global Brands Choose <span className="bg-gradient-to-r from-[#4da4f4] to-[#28c4dc] bg-clip-text text-transparent">Reachmest</span>
+            Why Global Brands Choose <UnderlineText className="bg-gradient-to-r from-[#4da4f4] to-[#28c4dc] bg-clip-text text-transparent">Reachmest</UnderlineText>
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-[1.65] text-[#aeb9c6] sm:text-[15px]">
             Partnering with ambitious businesses across North America, Europe, and the Middle East.
@@ -69,7 +70,7 @@ export default function WhyChooseUsSection() {
               variants={card}
               whileHover={{ y: -4, scale: 1.01 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className={`group flex min-h-[112px] items-center gap-5 rounded-xl border bg-[#071827]/85 px-5 py-5 shadow-[0_8px_26px_rgba(0,0,0,0.18)] transition-[border-color,background-color,box-shadow] duration-300 hover:border-blue-400/50 hover:bg-[#0b2436] hover:shadow-[0_14px_34px_rgba(37,99,235,0.16)] sm:min-h-[132px] sm:gap-6 sm:px-7 ${
+              className={`blue-backlight group flex min-h-[112px] items-center gap-5 rounded-xl border bg-[#071827]/85 px-5 py-5 shadow-[0_8px_26px_rgba(0,0,0,0.18)] transition-[border-color,background-color,box-shadow,filter] duration-300 hover:border-blue-400/50 hover:bg-[#0b2436] hover:shadow-[0_14px_34px_rgba(37,99,235,0.16)] sm:min-h-[132px] sm:gap-6 sm:px-7 ${
                 index === 0 ? "border-blue-400/40" : "border-white/10"
               }`}
             >

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
+import UnderlineText from "../../../components/UnderlineText";
 import image1 from "../../../assets/image (1).jpg";
 import image2 from "../../../assets/image (2).jpg";
 import image3 from "../../../assets/image (3).jpg";
@@ -51,7 +52,7 @@ export default function ReachmestBenefitsSection() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mb-8 text-[28px] font-semibold leading-[1.2] tracking-tight sm:text-[32px]"
         >
-          Working with Reachmest <span className="bg-gradient-to-r from-[#4da4f4] to-[#28c4dc] bg-clip-text text-transparent">pays off.</span>
+          Working with Reachmest <UnderlineText className="bg-gradient-to-r from-[#4da4f4] to-[#28c4dc] bg-clip-text text-transparent">pays off.</UnderlineText>
         </motion.h2>
 
         <div className="grid items-stretch gap-7 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1.34fr)] lg:gap-10">
@@ -70,7 +71,7 @@ export default function ReachmestBenefitsSection() {
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.48, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ scale: 1.025 }}
-                className={`min-h-0 overflow-hidden rounded-xl border border-white/10 bg-[#0b1e2b] shadow-[0_8px_26px_rgba(0,0,0,0.18)] lg:aspect-auto ${photo.className}`}
+                className={`blue-backlight transition-[filter] duration-300 motion-reduce:transition-none min-h-0 overflow-hidden rounded-xl border border-white/10 bg-[#0b1e2b] shadow-[0_8px_26px_rgba(0,0,0,0.18)] lg:aspect-auto ${photo.className}`}
               >
                 <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
               </motion.div>
@@ -94,7 +95,7 @@ export default function ReachmestBenefitsSection() {
                     hidden: { opacity: 0, y: 16 },
                     visible: { opacity: 1, y: 0, transition: { duration: 0.48, ease: [0.16, 1, 0.3, 1] } },
                   }}
-                  className={`overflow-hidden rounded-xl border transition-[border-color,background-color,box-shadow] duration-300 ${isExpanded ? "border-blue-400/50 bg-[#0b2436] shadow-[0_14px_34px_rgba(37,99,235,0.16)]" : "border-white/10 bg-[#071827]/85 shadow-[0_8px_26px_rgba(0,0,0,0.18)]"}`}
+                  className={`blue-backlight overflow-hidden rounded-xl border transition-[border-color,background-color,box-shadow,filter] duration-300 ${isExpanded ? "border-blue-400/50 bg-[#0b2436] shadow-[0_14px_34px_rgba(37,99,235,0.16)]" : "border-white/10 bg-[#071827]/85 shadow-[0_8px_26px_rgba(0,0,0,0.18)]"}`}
                 >
                   <button
                     type="button"

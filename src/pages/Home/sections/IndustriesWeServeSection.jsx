@@ -94,12 +94,12 @@ export default function IndustriesWeServeSection() {
   return (
     <section
       id="industries"
-      className="relative overflow-x-clip bg-[#f8fafc] px-5 py-20 text-slate-900 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      className="relative overflow-x-clip border-t border-white/[.08] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
         {/* Header with Left Title & Right Navigation Arrows */}
         <header className="mb-8 flex items-center justify-between gap-4 sm:mb-10">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl lg:text-[40px]">
+          <h2 className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Industries We Serve
           </h2>
 
@@ -108,7 +108,7 @@ export default function IndustriesWeServeSection() {
               type="button"
               onClick={() => scrollTrack(-1)}
               aria-label="Scroll industries left"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 transition-colors hover:border-slate-900 hover:text-slate-950"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#0b0e17] text-slate-300 transition-colors hover:border-blue-400/50 hover:bg-[#0b1220] hover:text-white"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />
             </button>
@@ -116,7 +116,7 @@ export default function IndustriesWeServeSection() {
               type="button"
               onClick={() => scrollTrack(1)}
               aria-label="Scroll industries right"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-900 bg-white text-slate-950 transition-colors hover:bg-slate-900 hover:text-white"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-[#0b0e17] text-slate-300 transition-colors hover:border-blue-400/50 hover:bg-[#0b1220] hover:text-white"
             >
               <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
             </button>

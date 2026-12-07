@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import UnderlineText from "../../../components/UnderlineText";
 
 const faqs = [
   {
@@ -135,9 +136,9 @@ export default function FaqSection() {
             </p>
             <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[44px]">
               Frequently Asked{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+              <UnderlineText className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
                 Questions
-              </span>
+              </UnderlineText>
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400 sm:text-[15px]">
               Get clear answers about our digital marketing packages, custom

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
+import UnderlineText from "../../../components/UnderlineText";
 import step1Discover from "../../../assets/how-we-work/step-1-discover.jpg";
 import step2Research from "../../../assets/how-we-work/step-2-research.jpg";
 import step3Plan from "../../../assets/how-we-work/step-3-plan.jpg";
@@ -133,19 +134,19 @@ export default function WhySwitchToReachmestSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 items-start gap-6 rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.025] to-white/[0.01] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_40px_80px_-40px_rgba(0,0,0,0.75)] backdrop-blur-2xl sm:p-6 lg:grid-cols-2 lg:gap-8 lg:p-8"
+          className="blue-backlight transition-[filter] duration-300 motion-reduce:transition-none grid grid-cols-1 items-start gap-6 rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.025] to-white/[0.01] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_40px_80px_-40px_rgba(0,0,0,0.75)] backdrop-blur-2xl sm:p-6 lg:grid-cols-2 lg:gap-8 lg:p-8"
         >
           {/* Left Column: Sticky Heading + Description ABOVE Fixed-Size Dynamic Image */}
           <div className="flex flex-col lg:sticky lg:top-24 lg:self-start">
             <header className="mb-5">
-              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.38em] text-blue-400">
-                W H Y &nbsp; S W I T C H &nbsp; T O &nbsp; R E A C H M E S T
+              <p className="mb-2.5 text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
+                Why Switch to Reachmest
               </p>
               <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[38px]">
                 Switching to Reachmest{" "}
-                <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                <UnderlineText className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
                   Pays Off
-                </span>
+                </UnderlineText>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
                 Marketing should drive leads and growth. Switching to Reachmest
@@ -156,7 +157,7 @@ export default function WhySwitchToReachmestSection() {
             </header>
 
             {/* Fixed-Size Dynamic Image Card with Crossfade + Zoom + Live Counter */}
-            <div className="relative h-[300px] w-full overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#070d1b] sm:h-[360px] lg:h-[380px]">
+            <div className="blue-backlight transition-[filter] duration-300 motion-reduce:transition-none relative h-[300px] w-full overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#070d1b] sm:h-[360px] lg:h-[380px]">
               {switchReasons.map((item, idx) => {
                 const isSelected = activeImageIndex === idx;
                 return (

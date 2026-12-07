@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
+import { COUNT_UP_DURATION } from "../../../constants/animationDurations";
+import UnderlineText from "../../../components/UnderlineText";
 import {
   motion,
   animate,
@@ -18,7 +20,7 @@ function KeyCounter({ target, suffix = "+" }) {
     if (!inView) return undefined;
     motionValue.set(0);
     const controls = animate(motionValue, target, {
-      duration: 3.5,
+      duration: COUNT_UP_DURATION,
       ease: [0.42, 0, 0.58, 1],
     });
     return () => controls.stop();
@@ -206,7 +208,7 @@ export default function NumberKeysSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="text-xs uppercase tracking-[0.25em] text-blue-400 mb-3"
+              className="text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f] mb-3"
             >
             NUMBER KEYS
             </motion.p>
@@ -220,15 +222,9 @@ export default function NumberKeysSection() {
             >
               Reachmest: {" "}
 
-               <span
-                style={{
-                  background: "linear-gradient(90deg, #60a5fa, #22d3ee)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
+               <UnderlineText className="bg-[linear-gradient(90deg,#60a5fa,#22d3ee)] bg-clip-text text-transparent">
                 Building Smarter Digital Futures
-              </span> 
+              </UnderlineText> 
                  <span className="ml-2 text-white">
   Through Marketing Technology
 </span>

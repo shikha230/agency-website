@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import UnderlineText from "../../../components/UnderlineText";
 
 const capabilities = [
   {
@@ -253,11 +254,11 @@ export default function ExpertiseCapabilities() {
 
       <div className="mx-auto w-full max-w-[1680px] px-4 sm:px-6 lg:px-8">
         <header className="max-w-3xl text-left">
-          <p className="mb-4 text-[.68rem] font-semibold uppercase tracking-[.3em] text-blue-300/70">
-            E X P E R T I S E &nbsp; &amp; &nbsp; C A P A B I L I T I E S
+          <p className="mb-4 text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
+            Expertise &amp; Capabilities
           </p>
           <h2 className="text-3xl font-medium leading-[1.12] tracking-tight sm:text-4xl lg:text-[42px]">
-            Our Expertise &amp; <span className="relative inline-block bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:bg-gradient-to-r after:from-blue-400 after:to-cyan-400 after:content-['']">Core Capabilities</span>
+            Our Expertise &amp; <UnderlineText className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Core Capabilities</UnderlineText>
           </h2>
           <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
             With marketing know-how, technical chops and creative execution, we help our clients compete in the digital world.
@@ -335,13 +336,13 @@ export default function ExpertiseCapabilities() {
               aria-label={`${index + 1} of ${total}: ${card.title}`}
               aria-hidden={!isCenter}
               tabIndex={isCenter ? 0 : -1}
-              className={`cap-card absolute left-1/2 top-1/2 flex flex-col overflow-hidden rounded-[20px] border bg-[#0b0e17] [backface-visibility:hidden] [will-change:transform,opacity] ${isCenter ? "border-white/[.14] shadow-[0_24px_70px_rgba(0,0,0,.5)]" : "border-white/[.08] shadow-[0_18px_50px_rgba(0,0,0,.4)]"}`}
+              className={`cap-card blue-backlight absolute left-1/2 top-1/2 flex flex-col overflow-hidden rounded-[20px] border bg-[#0b0e17] [backface-visibility:hidden] [will-change:transform,opacity] ${isCenter ? "border-white/[.14] shadow-[0_24px_70px_rgba(0,0,0,.5)]" : "border-white/[.08] shadow-[0_18px_50px_rgba(0,0,0,.4)]"}`}
               style={{
                 transform,
                 opacity,
                 zIndex: slot.z,
                 pointerEvents: dist >= 2 ? "none" : "auto",
-                transition: reducedMotion ? "opacity 200ms" : `transform ${DURATION}ms ${EASE}, opacity ${DURATION}ms ${EASE}`,
+                transition: reducedMotion ? "opacity 200ms, filter 0ms" : `transform ${DURATION}ms ${EASE}, opacity ${DURATION}ms ${EASE}, filter 300ms ease-out`,
               }}
               onPointerEnter={() => pause("pointer")}
               onPointerMove={(e) => {
@@ -357,7 +358,7 @@ export default function ExpertiseCapabilities() {
               }}
             >
               {/* image area */}
-              <div className={`relative flex-[0_0_53%] overflow-hidden bg-gradient-to-br ${card.art}`}>
+              <div className={`relative flex-[0_0_53%] min-[1100px]:flex-[0_0_68%] overflow-hidden bg-gradient-to-br ${card.art}`}>
                 <img
                   src={cardImages[index]}
                   alt={card.title}

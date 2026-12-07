@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import WaveUnderline from "../../../components/WaveUnderline";
 
 const testimonials = [
   {
@@ -266,20 +267,7 @@ export default function ClientsTestimonialsSection() {
           <div>
             <h2 className="inline-block text-3xl font-semibold tracking-tight text-[#4b8bf5] sm:text-4xl lg:text-[42px]">
               Clients Testimonials
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 320 14"
-                fill="none"
-                className="mt-1.5 h-3 w-full"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M2 9.5C82 3.5 198 11.5 318 4.5"
-                  stroke="#3b82f6"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <WaveUnderline className="mt-1.5 block h-[0.5em] w-full overflow-visible" />
             </h2>
           </div>
 

@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import CtaArrow from "../../components/CtaArrow";
 import StatsSection from "./sections/StatsSection";
 import NumberKeysSection from "./sections/NumberKeysSection";
 import IndustriesShowcaseSection from "./sections/IndustriesShowcaseSection";
@@ -16,7 +16,6 @@ import IndustriesWeServeSection from "./sections/IndustriesWeServeSection";
 import ClientsTestimonialsSection from "./sections/ClientsTestimonialsSection";
 import FaqSection from "./sections/FaqSection";
 import FlexibleHiringCtaSection from "./sections/FlexibleHiringCtaSection";
-import WaveGradientButton from "./sections/WaveGradientButton";
 
 const fadeUpVariant = {
   hidden: { opacity: 0, y: 28, filter: "blur(4px)" },
@@ -87,7 +86,7 @@ export default function Home() {
               style={{ textShadow: "0 4px 24px rgba(0, 0, 0, 0.65)" }}
               className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]"
             >
-              Your <span style={{ color: "#3b82f6" }}>Strategic Partner for Growth</span> in the AI Era
+              Your <span className="text-[#3b82f6]">Strategic Partner for Growth</span> in the AI Era
             </motion.h1>
 
             <motion.p
@@ -102,9 +101,9 @@ export default function Home() {
             </motion.p>
 
             <motion.div initial="hidden" animate="visible" custom={0.4} variants={fadeUpVariant} className="mt-7">
-              <WaveGradientButton href="#contact" icon={ArrowUpRight} size="sm">
+              <CtaArrow href="#contact" variant="dark">
                 Let&apos;s Grow Your Business
-              </WaveGradientButton>
+              </CtaArrow>
             </motion.div>
           </div>
         </motion.div>
