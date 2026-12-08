@@ -70,15 +70,15 @@ const reasons = [
   },
 ];
 
-const EASE = "ease-[cubic-bezier(.22,1,.36,1)]";
-
 export default function WhyChooseReachmest() {
   const [active, setActive] = useState(null);
   const [wrapperH, setWrapperH] = useState(undefined);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   const wrapperRef = useRef(null);
   const stickyRef = useRef(null);
   const trackRef = useRef(null);
+  const accordionRowRef = useRef(null);
   const travel = useRef(0);   // px the track can move horizontally
   const target = useRef(0);   // where the scroll wants the track to be
   const current = useRef(0);  // where the track is now (eased)
@@ -86,11 +86,36 @@ export default function WhyChooseReachmest() {
   const nav = useRef(NAV_FALLBACK); // navbar height in px
   const [stageH, setStageH] = useState("calc(100vh - 80px)");
 
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
+    update();
+    query.addEventListener?.("change", update);
+    return () => query.removeEventListener?.("change", update);
+  }, []);
+
+  useEffect(() => {
+    const onOutsideClick = (event) => {
+      if (accordionRowRef.current && !accordionRowRef.current.contains(event.target)) {
+        setActive(null);
+      }
+    };
+    document.addEventListener("pointerdown", onOutsideClick);
+    return () => document.removeEventListener("pointerdown", onOutsideClick);
+  }, []);
+
   /* ---------- measure: wrapper height = horizontal travel + exactly one stage ---------- */
   const measure = useCallback(() => {
     const track = trackRef.current;
     const sticky = stickyRef.current;
     if (!track || !sticky) return;
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      setWrapperH(undefined);
+      setStageH("auto");
+      travel.current = 0;
+      track.style.transform = "none";
+      return;
+    }
     nav.current = detectNav();
     const h = window.innerHeight - nav.current;
     setStageH(`${h}px`);
@@ -100,12 +125,16 @@ export default function WhyChooseReachmest() {
   }, []);
 
   useLayoutEffect(() => {
-    measure();
+    const initialMeasure = requestAnimationFrame(measure);
     const ro = new ResizeObserver(measure);
     if (trackRef.current) ro.observe(trackRef.current);
     if (stickyRef.current) ro.observe(stickyRef.current);
     window.addEventListener("resize", measure);
-    return () => { ro.disconnect(); window.removeEventListener("resize", measure); };
+    return () => {
+      cancelAnimationFrame(initialMeasure);
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [measure]);
 
   /* ---------- vertical scroll -> horizontal movement ---------- */
@@ -116,6 +145,17 @@ export default function WhyChooseReachmest() {
       const wrap = wrapperRef.current;
       const sticky = stickyRef.current;
       if (!wrap || !sticky) return;
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        sticky.style.position = "relative";
+        sticky.style.top = "0px";
+        sticky.style.bottom = "auto";
+        sticky.style.left = "0px";
+        sticky.style.right = "auto";
+        sticky.style.width = "100%";
+        sticky.style.height = "auto";
+        if (trackRef.current) trackRef.current.style.transform = "none";
+        return;
+      }
       const h = window.innerHeight - nav.current;
       const scrollable = wrap.offsetHeight - h;
       const top = wrap.getBoundingClientRect().top - nav.current;
@@ -158,18 +198,6 @@ export default function WhyChooseReachmest() {
     };
   }, []);
 
-  /* keyboard: when a card gets focus, scroll the page so that card comes into view */
-  const revealCard = (el) => {
-    const sticky = stickyRef.current;
-    const wrap = wrapperRef.current;
-    if (!sticky || !wrap || !el) return;
-    sticky.scrollLeft = 0;
-    const want = Math.min(travel.current, Math.max(0, el.offsetLeft - (sticky.clientWidth - el.offsetWidth) / 2));
-    const scrollable = wrap.offsetHeight - (window.innerHeight - nav.current);
-    const y = window.scrollY + wrap.getBoundingClientRect().top - nav.current + (travel.current ? (want / travel.current) * scrollable : 0);
-    window.scrollTo({ top: y, behavior: "smooth" });
-  };
-
   return (
     <section
       id="why-choose-reachmest"
@@ -177,6 +205,7 @@ export default function WhyChooseReachmest() {
       className="relative bg-black text-white"
       style={{ height: wrapperH }}
     >
+      <style>{`@keyframes reason-card-breathe { 0%, 100% { opacity: .5; transform: scale(.96); } 50% { opacity: .95; transform: scale(1.04); } } .reason-card-glow { animation: reason-card-breathe 3.2s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .reason-card-glow { animation: none; opacity: .65; } }`}</style>
       {/* PINNED STAGE – heading on top, cards fill ALL remaining height (no empty black area) */}
       <div
         ref={stickyRef}
@@ -198,10 +227,11 @@ export default function WhyChooseReachmest() {
         </header>
 
         {/* horizontal track – takes the rest of the screen */}
-        <div className="mt-4 min-h-0 flex-1 sm:mt-5">
+        <div className="mt-4 min-h-0 flex-1 sm:mt-5 max-md:flex-none">
+          <div ref={accordionRowRef} className="min-h-[260px] md:min-h-[260px]">
           <ul
             ref={trackRef}
-            className="m-0 flex h-full w-max list-none items-center gap-[clamp(16px,2vw,40px)] p-0 px-[4vw] will-change-transform"
+            className="m-0 flex h-full min-h-[260px] w-max list-none items-end gap-[clamp(20px,2.4vw,48px)] p-0 px-[4vw] will-change-transform max-md:h-auto max-md:w-full max-md:flex-col max-md:items-stretch max-md:gap-4 max-md:px-5 max-md:py-5"
           >
             {reasons.map((item, i) => {
               const open = active === i;
@@ -210,58 +240,84 @@ export default function WhyChooseReachmest() {
                 <li
                   key={item.title}
                   data-card={i}
-                  className="w-[76vw] shrink-0 sm:w-[48vw] lg:w-[30vw] lg:max-w-[540px]"
+                  className="relative isolate w-[400px] shrink-0 self-end max-md:w-full"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="reason-card-glow pointer-events-none absolute z-0 rounded-[24px]"
+                    style={{
+                      inset: "-36px -56px",
+                      background: "radial-gradient(ellipse at center, rgba(37, 99, 235, .34) 0%, rgba(37, 99, 235, .18) 62%, transparent 92%)",
+                      filter: "blur(26px)",
+                      animationDelay: `${i * 130}ms`,
+                    }}
+                  />
                   <article
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={open}
+                    aria-controls={`reason-description-${i}`}
                     onPointerEnter={(event) => {
                       if (event.pointerType === "mouse") setActive(i);
                     }}
                     onPointerLeave={(event) => {
-                      if (event.pointerType === "mouse") setActive((current) => (current === i ? null : current));
+                      if (event.pointerType === "mouse") {
+                        setActive((current) => (current === i ? null : current));
+                      }
                     }}
-                    className={`blue-backlight flex min-h-[7rem] cursor-default flex-col overflow-hidden rounded-[clamp(22px,3vw,40px)] border-2 border-[#168aff] bg-gradient-to-br from-[#062d78] via-[#020b1d] to-[#073ca8] px-4 py-3 shadow-[0_0_18px_rgba(22,138,255,.55),0_0_70px_rgba(0,83,255,.28)] outline-none transition-[background-color,border-color,box-shadow,filter] duration-500 ${EASE} motion-reduce:transition-none sm:px-5 focus-within:border-sky-300`}
+                    onClick={() => {
+                      if (window.matchMedia("(hover: none)").matches) {
+                        setActive((current) => (current === i ? null : i));
+                      }
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        setActive((current) => (current === i ? null : i));
+                      }
+                    }}
+                    className={`relative z-10 grid w-full cursor-pointer grid-cols-1 overflow-hidden border px-3 py-2 shadow-[0_8px_24px_rgba(0,0,0,.2)] outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:px-4 ${open ? "border-white/20 bg-[#111827]" : "border-white/10 bg-[#0b0e17]"}`}
+                    style={{
+                      gridTemplateRows: open ? "auto 1fr" : "auto 0fr",
+                      minHeight: open ? undefined : "90px",
+                      borderRadius: open ? "28px" : "10px",
+                      transition: reducedMotion
+                        ? "none"
+                        : `grid-template-rows ${open ? "500ms 0ms" : "500ms 300ms"} cubic-bezier(0.4, 0, 0.2, 1), border-radius ${open ? "500ms 0ms" : "500ms 300ms"} cubic-bezier(0.4, 0, 0.2, 1), background-color 500ms cubic-bezier(0.4, 0, 0.2, 1), border-color 500ms cubic-bezier(0.4, 0, 0.2, 1)`,
+                    }}
                   >
-                    {/* clickable heading */}
-                    <div className={`flex items-center transition-[flex-basis] duration-500 ${EASE} motion-reduce:transition-none ${open ? "min-h-[2.5rem] flex-none sm:min-h-[3rem]" : "min-h-[2.5rem] flex-1 sm:min-h-[3rem]"}`}>
-                      <h3 className="text-base font-semibold leading-snug tracking-tight text-white sm:text-lg">
-                        <button
-                          type="button"
-                          aria-expanded={open}
-                          aria-controls={`reason-description-${i}`}
-                          onClick={(event) => {
-                            if (event.detail === 0 || window.matchMedia("(hover: none)").matches) {
-                              setActive((current) => (current === i ? null : i));
-                            } else {
-                              setActive(i);
-                            }
-                          }}
-                          onFocus={(e) => revealCard(e.currentTarget.closest("li"))}
-                          className="w-full text-left"
-                        >
+                    {/* Keep the title row fixed while the content row expands above the shared baseline. */}
+                    <div className="flex min-h-[2rem] items-center">
+                      <h3 className="text-lg font-normal leading-snug tracking-tight text-[#FFFFFF] sm:text-xl">
+                        <span>
                           {titleLead}{" "}
-                          <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-blue-500 bg-clip-text text-transparent">
+                          <span className="text-[#FFFFFF]">
                             {titleHighlight.join(" ")}
                           </span>
-                        </button>
+                        </span>
                       </h3>
                     </div>
 
                     <div
                       id={`reason-description-${i}`}
-                      className={`min-h-0 overflow-hidden transition-[max-height,margin,opacity] duration-500 ${EASE} motion-reduce:transition-none ${open ? "mt-3 max-h-96 opacity-100" : "mt-0 max-h-0 opacity-0"}`}
+                      className="min-h-0 overflow-hidden"
+                      style={{
+                        opacity: open ? 1 : 0,
+                        transform: open ? "translateY(0)" : "translateY(10px)",
+                        transition: reducedMotion ? "none" : `opacity 300ms ${open ? "80ms" : "0ms"}, transform 300ms ${open ? "80ms" : "0ms"}`,
+                      }}
                     >
                       <div>
-                        <div className="h-px bg-white/10" />
-                        <p className="mt-2 text-xs leading-5 text-slate-300 sm:text-sm sm:leading-6">
+                        <div className="h-px bg-white/10" style={{ opacity: open ? 1 : 0, transform: open ? "translateY(0)" : "translateY(10px)", transition: reducedMotion ? "none" : `opacity 300ms ${open ? "0ms" : "0ms"}, transform 300ms ${open ? "0ms" : "0ms"}` }} />
+                        <p className="mt-1 text-xs leading-4 text-slate-300" style={{ opacity: open ? 1 : 0, transform: open ? "translateY(0)" : "translateY(10px)", transition: reducedMotion ? "none" : `opacity 300ms ${open ? "80ms" : "0ms"}, transform 300ms ${open ? "80ms" : "0ms"}` }}>
                           {item.description}
                         </p>
-                        <div className="relative mt-2 min-h-20 flex-1 overflow-hidden rounded-2xl">
-                          <ul className={`absolute inset-0 m-0 flex list-none flex-col justify-center gap-1 overflow-y-auto overscroll-contain rounded-2xl bg-[#2a2a2d] px-4 py-2 transition-opacity duration-500 ${EASE} motion-reduce:transition-none ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-                            {item.points.map((pt, k) => (
+                        <div className="relative mt-2 min-h-20 flex-1 overflow-hidden rounded-2xl" style={{ opacity: open ? 1 : 0, transform: open ? "translateY(0)" : "translateY(10px)", transition: reducedMotion ? "none" : `opacity 300ms ${open ? "160ms" : "0ms"}, transform 300ms ${open ? "160ms" : "0ms"}` }}>
+                          <ul className="absolute inset-0 m-0 flex list-none flex-col justify-center gap-1 overflow-y-auto overscroll-contain rounded-none bg-[#2a2a2d] px-4 py-2">
+                            {item.points.map((pt) => (
                               <li
                                 key={pt}
-                                style={{ transitionDelay: open ? `${80 + k * 70}ms` : "0ms" }}
-                                className={`flex items-center gap-2.5 text-xs font-medium leading-5 text-white transition-[transform,opacity] duration-500 ${EASE} motion-reduce:transition-none sm:text-[.78rem] ${open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+                                className="flex items-center gap-2.5 text-xs font-medium leading-5 text-white sm:text-[.78rem]"
                               >
                                 <span className="size-1.5 shrink-0 rounded-full bg-white" />
                                 {pt}
@@ -276,6 +332,7 @@ export default function WhyChooseReachmest() {
               );
             })}
           </ul>
+          </div>
         </div>
       </div>
     </section>

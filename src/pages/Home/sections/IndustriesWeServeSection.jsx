@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const featuredIndustry = {
@@ -46,32 +46,60 @@ const industryColumns = [
   ],
 ];
 
-function IndustryCard({ item, isActive, onEnter, onLeave, className = "" }) {
+const allIndustries = [featuredIndustry, ...industryColumns.flat()];
+
+function IndustryCard({
+  item,
+  isActive,
+  isExpanded,
+  isHidden,
+  onExpand,
+  onCollapse,
+  onToggle,
+  className = "",
+}) {
+  if (isHidden) {
+    return (
+      <article
+        aria-hidden="true"
+        className="h-0 w-full opacity-0 transition-[height,opacity] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+      />
+    );
+  }
+
+  const sizeClass = isExpanded
+    ? "h-[340px] w-[300px] sm:h-[420px] sm:w-[430px]"
+    : className;
+
   return (
     <article
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 transition-all duration-[350ms] ease-out ${
+      onMouseEnter={() => {
+        if (window.matchMedia("(hover: hover)").matches) onExpand(item.name);
+      }}
+      onMouseLeave={onCollapse}
+      onClick={onToggle}
+      className={`group relative isolate cursor-pointer overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 transition-[width,height,transform,box-shadow,opacity] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isActive
           ? "z-20 scale-[1.05] ring-2 ring-blue-500/75 shadow-[0_22px_48px_rgba(37,99,235,0.28)]"
           : "z-0 scale-100 ring-1 ring-slate-900/10"
-      } ${className}`}
+      } ${sizeClass}`}
     >
+      <div aria-hidden="true" className="industry-card-glow pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_50%_35%,rgba(37,99,235,.28),transparent_68%)]" />
       <img
         src={item.image}
         alt={item.name}
         loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-[350ms] ease-out group-hover:scale-105"
+        className="industry-card-image relative z-0 h-full w-full object-cover transition-transform duration-[280ms] ease-out"
       />
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-[350ms] ${
+        className={`pointer-events-none absolute inset-0 z-[2] transition-opacity duration-[280ms] ${
           isActive
             ? "bg-gradient-to-t from-black/85 via-black/25 to-blue-950/15"
             : "bg-gradient-to-t from-black/80 via-black/20 to-transparent"
         }`}
       />
-      <h3 className="pointer-events-none absolute bottom-4 left-5 z-10 text-lg font-semibold tracking-tight text-white sm:text-xl">
+      <h3 className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-5 text-center text-lg font-semibold tracking-tight text-white sm:text-xl">
         {item.name}
       </h3>
     </article>
@@ -80,7 +108,18 @@ function IndustryCard({ item, isActive, onEnter, onLeave, className = "" }) {
 
 export default function IndustriesWeServeSection() {
   const trackRef = useRef(null);
-  const [hoveredName, setHoveredName] = useState(null);
+  const [activeName, setActiveName] = useState(featuredIndustry.name);
+  const [expandedName, setExpandedName] = useState(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveName((currentName) => {
+        const currentIndex = allIndustries.findIndex((item) => item.name === currentName);
+        return allIndustries[(currentIndex + 1) % allIndustries.length].name;
+      });
+    }, 1400);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const scrollTrack = (direction) => {
     const el = trackRef.current;
@@ -96,6 +135,7 @@ export default function IndustriesWeServeSection() {
       id="industries"
       className="relative overflow-x-clip border-t border-white/[.08] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
+      <style>{`@keyframes industry-card-glow { 0%, 100% { opacity: .42; } 50% { opacity: .9; } } @keyframes industry-image-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.08); } } .industry-card-glow { animation: industry-card-glow 1.5s ease-in-out infinite; } .industry-card-image { animation: industry-image-pulse 1.8s ease-in-out infinite; }`}</style>
       <div className="mx-auto max-w-7xl">
         {/* Header with Left Title & Right Navigation Arrows */}
         <header className="mb-8 flex items-center justify-between gap-4 sm:mb-10">
@@ -123,17 +163,24 @@ export default function IndustriesWeServeSection() {
           </div>
         </header>
 
-        {/* Horizontal Bento Track (Padding allows hover scale without clipping) */}
+        {/* Horizontal Bento Track */}
         <div
           ref={trackRef}
+          onMouseLeave={() => setExpandedName(null)}
           className="-mx-2 flex gap-4 overflow-x-auto px-2 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5"
         >
           {/* Featured Large Box (Healthcare) */}
           <IndustryCard
             item={featuredIndustry}
-            isActive={hoveredName === featuredIndustry.name}
-            onEnter={() => setHoveredName(featuredIndustry.name)}
-            onLeave={() => setHoveredName(null)}
+            isActive={activeName === featuredIndustry.name}
+            isExpanded={expandedName === featuredIndustry.name}
+            onExpand={setExpandedName}
+            onCollapse={() => setExpandedName(null)}
+            onToggle={() =>
+              setExpandedName((current) =>
+                current === featuredIndustry.name ? null : featuredIndustry.name
+              )
+            }
             className="h-[340px] w-[300px] shrink-0 sm:h-[420px] sm:w-[400px] lg:w-[430px]"
           />
 
@@ -141,15 +188,29 @@ export default function IndustriesWeServeSection() {
           {industryColumns.map((column, colIdx) => (
             <div
               key={colIdx}
-              className="flex w-[240px] shrink-0 flex-col gap-4 sm:w-[270px] sm:gap-5 lg:w-[290px]"
+              className={`flex shrink-0 flex-col gap-4 transition-[width,transform,margin] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-5 ${
+                column.some((item) => item.name === expandedName)
+                  ? "w-[300px] origin-left sm:w-[430px]"
+                  : "w-[240px] origin-left sm:w-[270px] lg:w-[290px]"
+              }`}
             >
               {column.map((item) => (
                 <IndustryCard
                   key={item.name}
                   item={item}
-                  isActive={hoveredName === item.name}
-                  onEnter={() => setHoveredName(item.name)}
-                  onLeave={() => setHoveredName(null)}
+                  isActive={activeName === item.name}
+                  isExpanded={expandedName === item.name}
+                  isHidden={
+                    column.some((columnItem) => columnItem.name === expandedName) &&
+                    expandedName !== item.name
+                  }
+                  onExpand={setExpandedName}
+                  onCollapse={() => setExpandedName(null)}
+                  onToggle={() =>
+                    setExpandedName((current) =>
+                      current === item.name ? null : item.name
+                    )
+                  }
                   className="h-[162px] w-full sm:h-[200px]"
                 />
               ))}

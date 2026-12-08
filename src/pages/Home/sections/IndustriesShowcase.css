@@ -11,6 +11,11 @@
   padding: clamp(2.5rem, 6vh, 5rem) clamp(1.25rem, 5vw, 5rem);
 }
 
+#seo-services.industries-showcase {
+  min-height: 0;
+  padding-bottom: clamp(1rem, 2vh, 2rem);
+}
+
 .industries-showcase__inner {
   width: 100%;
   max-width: 80rem;

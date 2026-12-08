@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
 import UnderlineText from "../../../components/UnderlineText";
+import { useAccordionAutoplay } from "../../../hooks/useAccordionAutoplay";
 import step1Discover from "../../../assets/how-we-work/step-1-discover.jpg";
 import step2Research from "../../../assets/how-we-work/step-2-research.jpg";
 import step3Plan from "../../../assets/how-we-work/step-3-plan.jpg";
@@ -98,19 +99,19 @@ const switchReasons = [
 ];
 
 export default function WhySwitchToReachmestSection() {
-  const [openIndex, setOpenIndex] = useState(0);
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
-
-  const handleToggle = (index) => {
-    setActiveImageIndex(index);
-    setOpenIndex((prev) => (prev === index ? null : index));
-  };
-
-  const activeItem = switchReasons[activeImageIndex];
+  const sectionRef = useRef(null);
+  const {
+    activeIndex,
+    progress,
+    activateItem,
+    hoverProps,
+  } = useAccordionAutoplay(switchReasons.length, sectionRef);
+  const activeItem = switchReasons[activeIndex];
 
   return (
     <section
       id="why-switch"
+      ref={sectionRef}
       className="relative overflow-x-clip bg-[#02040a] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10 lg:py-28"
       style={{
         borderTop: "1px solid rgba(255, 255, 255, 0.08)",
@@ -159,17 +160,17 @@ export default function WhySwitchToReachmestSection() {
             {/* Fixed-Size Dynamic Image Card with Crossfade + Zoom + Live Counter */}
             <div className="blue-backlight transition-[filter] duration-300 motion-reduce:transition-none relative h-[300px] w-full overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#070d1b] sm:h-[360px] lg:h-[380px]">
               {switchReasons.map((item, idx) => {
-                const isSelected = activeImageIndex === idx;
+                const isSelected = activeIndex === idx;
                 return (
                   <img
                     key={item.number}
                     src={item.image}
                     alt={item.title}
                     aria-hidden={!isSelected}
-                    className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[900ms] ease-out ${
+                    className={`absolute inset-0 h-full w-full object-cover blur-[0px] transition-[opacity,transform,filter] duration-[600ms] ease-out ${
                       isSelected
-                        ? "scale-100 opacity-100"
-                        : "scale-105 opacity-0"
+                        ? "scale-100 opacity-100 blur-0"
+                        : "scale-[1.03] opacity-0 blur-[6px]"
                     }`}
                   />
                 );
@@ -197,11 +198,10 @@ export default function WhySwitchToReachmestSection() {
           </div>
 
           {/* Right Column: Horizontal-Row Accordion List */}
-          <div className="flex flex-col justify-center">
+          <div className="flex flex-col justify-center" {...hoverProps}>
             <ul className="border-t border-white/10">
               {switchReasons.map((item, index) => {
-                const isOpen = openIndex === index;
-                const isImageActive = activeImageIndex === index;
+                const isOpen = activeIndex === index;
                 const panelId = `why-switch-panel-${item.number}`;
 
                 return (
@@ -213,13 +213,13 @@ export default function WhySwitchToReachmestSection() {
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      onClick={() => handleToggle(index)}
+                      onClick={() => activateItem(index)}
                       className="group flex w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left transition-colors sm:py-4"
                     >
                       <div className="flex items-center gap-4">
                         <span
                           className={`w-6 shrink-0 text-xs font-semibold tabular-nums transition-colors duration-300 ${
-                            isOpen || isImageActive
+                            isOpen
                               ? "text-cyan-300"
                               : "text-white/35 group-hover:text-white/60"
                           }`}
@@ -230,7 +230,7 @@ export default function WhySwitchToReachmestSection() {
                           className={`text-sm font-medium transition-colors duration-300 sm:text-[15px] ${
                             isOpen
                               ? "text-white"
-                              : "text-white/60 group-hover:text-white/90"
+                              : "text-white/50 group-hover:text-white/90"
                           }`}
                         >
                           {item.title}
@@ -252,37 +252,36 @@ export default function WhySwitchToReachmestSection() {
                       </span>
                     </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          id={panelId}
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{
-                            duration: 0.35,
-                            ease: [0.16, 1, 0.3, 1],
+                    <div
+                      id={panelId}
+                      aria-hidden={!isOpen}
+                      className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
+                      style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                    >
+                      <div className="overflow-hidden">
+                        <div
+                          className="pb-4 pl-10 pr-8 transition-[opacity,transform] delay-100 duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:delay-0 motion-reduce:transition-none"
+                          style={{
+                            opacity: isOpen ? 1 : 0,
+                            transform: isOpen ? "translateY(0)" : "translateY(8px)",
                           }}
-                          className="overflow-hidden"
                         >
-                          <p className="pb-4 pl-10 pr-8 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                          <p className="text-xs leading-relaxed text-slate-300 sm:text-[13px]">
                             {item.description}
                           </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {/* Active bottom accent line */}
-                    <motion.span
-                      aria-hidden="true"
-                      initial={false}
-                      animate={{
-                        scaleX: isOpen ? 1 : 0,
-                        opacity: isOpen ? 1 : 0,
-                      }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-transparent"
-                    />
+                          {isOpen && (
+                            <span
+                              aria-hidden="true"
+                              className="mt-3 block h-[1.5px] origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-transparent"
+                              style={{
+                                transform: `scaleX(${progress})`,
+                                transition: "none",
+                              }}
+                            />
+                          )}
+                        </div>
+                      </div>
+                    </div>
                   </li>
                 );
               })}

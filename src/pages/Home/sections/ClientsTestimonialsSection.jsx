@@ -42,8 +42,8 @@ const SLOTS = {
   3: { x: 240, rot: 60, scale: 0.7, opacity: 0, z: 0, dim: 0.8 },
 };
 
-const DURATION = 1000;
-const AUTOPLAY_DELAY = 3500;
+const DURATION = 450;
+const AUTOPLAY_DELAY = 1400;
 const EASE = "cubic-bezier(.65,0,.35,1)";
 
 const arrowClasses =
@@ -52,24 +52,20 @@ const arrowClasses =
 export default function ClientsTestimonialsSection() {
   const total = testimonials.length;
   const [activeIndex, setActiveIndex] = useState(1);
-  const [isPaused, setIsPaused] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const activeRef = useRef(1);
   const animatingRef = useRef(false);
   const reducedRef = useRef(false);
-  const hoverTarget = useRef(null);
-  const lastHoverPos = useRef(null);
-  const pausedReasons = useRef(new Set(["offscreen"]));
+  const pausedReasons = useRef(new Set());
   const sectionRef = useRef(null);
   const autoplayTimer = useRef(null);
   const unlockTimer = useRef(null);
-  const intentTimer = useRef(null);
   const resumeTimers = useRef(new Map());
   const touchStart = useRef(null);
   const goToRef = useRef(null);
-  const chaseHoverRef = useRef(null);
 
   const syncPaused = () => setIsPaused(pausedReasons.current.size > 0);
 
@@ -81,9 +77,7 @@ export default function ClientsTestimonialsSection() {
   const startAutoplay = useCallback(() => {
     stopAutoplay();
     if (
-      reducedRef.current ||
-      pausedReasons.current.size > 0 ||
-      document.hidden
+      pausedReasons.current.size > 0
     ) {
       return;
     }
@@ -94,6 +88,8 @@ export default function ClientsTestimonialsSection() {
 
   const pause = useCallback(
     (reason) => {
+      // Automatic playback is independent of pointer, focus, or touch input.
+      if (["pointer", "focus", "touch", "hidden", "offscreen"].includes(reason)) return;
       pausedReasons.current.add(reason);
       syncPaused();
       stopAutoplay();
@@ -159,8 +155,7 @@ export default function ClientsTestimonialsSection() {
     const onMotion = () => {
       reducedRef.current = mq.matches;
       setReducedMotion(mq.matches);
-      if (mq.matches) stopAutoplay();
-      else startAutoplay();
+      startAutoplay();
     };
     onMotion();
     mq.addEventListener?.("change", onMotion);
@@ -175,27 +170,15 @@ export default function ClientsTestimonialsSection() {
     };
     document.addEventListener("visibilitychange", onVisibility);
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          pausedReasons.current.delete("offscreen");
-          syncPaused();
-          startAutoplay();
-        } else {
-          pause("offscreen");
-        }
-      },
-      { threshold: 0.15 }
-    );
-    if (sectionRef.current) io.observe(sectionRef.current);
+    // Start immediately on mount. IntersectionObserver is intentionally avoided
+    // so section visibility or scrolling cannot gate autoplay.
+    startAutoplay();
 
     return () => {
       mq.removeEventListener?.("change", onMotion);
       document.removeEventListener("visibilitychange", onVisibility);
-      io.disconnect();
       stopAutoplay();
       window.clearTimeout(unlockTimer.current);
-      window.clearTimeout(intentTimer.current);
       timers.forEach((t) => window.clearTimeout(t));
       timers.clear();
     };
@@ -205,30 +188,6 @@ export default function ClientsTestimonialsSection() {
     let o = (index - activeIndex + total) % total;
     if (o > total / 2) o -= total;
     return o;
-  };
-
-  const chaseHover = useCallback(() => {
-    const target = hoverTarget.current;
-    if (target === null || target === activeRef.current) return;
-    if (animatingRef.current) {
-      intentTimer.current = window.setTimeout(
-        () => chaseHoverRef.current?.(),
-        120
-      );
-      return;
-    }
-    goTo(target);
-  }, [goTo]);
-
-  useEffect(() => {
-    chaseHoverRef.current = chaseHover;
-  }, [chaseHover]);
-
-  const leavePointer = () => {
-    hoverTarget.current = null;
-    lastHoverPos.current = null;
-    window.clearTimeout(intentTimer.current);
-    resumeAfter("pointer", 600);
   };
 
   return (
@@ -265,16 +224,16 @@ export default function ClientsTestimonialsSection() {
         {/* Top Header + Engaging Arrow Controls */}
         <div className="mb-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="inline-block text-3xl font-semibold tracking-tight text-[#4b8bf5] sm:text-4xl lg:text-[42px]">
-              Clients Testimonials
-              <WaveUnderline className="mt-1.5 block h-[0.5em] w-full overflow-visible" />
+            <h2 className="text-3xl font-semibold tracking-tight text-[#4b8bf5] sm:text-4xl lg:text-[42px]">
+              <span className="relative inline-block">
+                Clients Testimonials
+                <WaveUnderline className="pointer-events-none absolute left-0 top-[calc(100%+.02em)] h-[0.5em] w-full overflow-visible" />
+              </span>
             </h2>
           </div>
 
           <div
             className="flex items-center gap-3 self-end sm:self-auto"
-            onPointerEnter={() => pause("pointer")}
-            onPointerLeave={leavePointer}
           >
             <button
               type="button"
@@ -314,8 +273,6 @@ export default function ClientsTestimonialsSection() {
         aria-label="Clients testimonials"
         tabIndex={0}
         className="testi-stage relative mt-4 w-full outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cyan-300"
-        onPointerEnter={() => pause("pointer")}
-        onPointerLeave={leavePointer}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {
             e.preventDefault();
@@ -383,30 +340,13 @@ export default function ClientsTestimonialsSection() {
                   ? "opacity 200ms"
                   : `transform ${DURATION}ms ${EASE}, opacity ${DURATION}ms ${EASE}`,
               }}
-              onPointerEnter={() => pause("pointer")}
-              onPointerMove={(e) => {
-                if (isCenter) {
-                  hoverTarget.current = null;
-                  return;
-                }
-                const last = lastHoverPos.current;
-                if (
-                  last &&
-                  Math.hypot(e.clientX - last.x, e.clientY - last.y) < 10
-                ) {
-                  return;
-                }
-                lastHoverPos.current = { x: e.clientX, y: e.clientY };
-                hoverTarget.current = index;
-                window.clearTimeout(intentTimer.current);
-                intentTimer.current = window.setTimeout(chaseHover, 120);
-              }}
             >
-              <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_18%,rgba(37,99,235,.16),transparent_66%)]" />
+              <h3 className="relative z-10 text-xl font-semibold tracking-tight text-white sm:text-2xl">
                 {item.role}
               </h3>
 
-              <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+              <p className="relative z-10 mt-4 text-sm leading-relaxed text-slate-200 sm:text-[15px]">
                 {item.quote}
               </p>
 
@@ -433,3 +373,4 @@ export default function ClientsTestimonialsSection() {
     </section>
   );
 }
+

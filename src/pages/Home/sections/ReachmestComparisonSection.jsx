@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import UnderlineText from "../../../components/UnderlineText";
+import { useAccordionAutoplay } from "../../../hooks/useAccordionAutoplay";
 
 const agencyPoints = [
   ["Disconnected Teams", "Marketing and Development Teams work independently, and sometimes against each other."],
@@ -39,7 +40,7 @@ function Mark({ positive }) {
   );
 }
 
-function ComparisonPanel({ title, points, positive, visible, activeHeading, onHeadingClick }) {
+function ComparisonPanel({ title, points, positive, visible, activeIndex, progress, onHeadingClick }) {
   return (
     <article className={`blue-backlight relative flex h-full flex-col overflow-hidden rounded-[28px] border p-5 transition-[transform,border-color,background-color,box-shadow,filter] duration-500 sm:p-7 lg:p-8 ${positive ? "border-blue-400/25 bg-[#0b1220] shadow-[0_0_48px_rgba(37,99,235,.16)] hover:border-cyan-300/45 hover:shadow-[0_0_56px_rgba(37,99,235,.24)]" : "border-white/[.08] bg-[#101116] hover:border-rose-300/20 hover:bg-[#13151c]"} ${visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"} motion-reduce:translate-y-0 motion-reduce:transition-none motion-reduce:opacity-100`}>
       {positive && <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 size-72 rounded-full bg-blue-500/25 blur-[100px] motion-safe:animate-[pulse_6s_ease-in-out_infinite] motion-reduce:animate-none" />}
@@ -64,33 +65,39 @@ function ComparisonPanel({ title, points, positive, visible, activeHeading, onHe
             <div className="min-w-0 flex-1">
               <button
                 type="button"
-                aria-expanded={activeHeading === label}
-                onPointerEnter={(event) => {
-                  if (event.pointerType !== "touch") onHeadingClick(label, "open");
-                }}
-                onPointerLeave={(event) => {
-                  if (event.pointerType !== "touch") onHeadingClick(label, "close");
-                }}
-                onClick={(event) => {
-                  if (
-                    event.detail === 0 ||
-                    event.nativeEvent.pointerType === "touch" ||
-                    window.matchMedia("(hover: none)").matches
-                  ) {
-                    onHeadingClick(label);
-                  }
-                }}
-                className={`w-full cursor-pointer border-0 bg-transparent p-0 text-left text-[.82rem] leading-[1.6] sm:text-sm ${activeHeading === label ? "text-white" : "text-slate-100"}`}
+                aria-expanded={activeIndex === index}
+                aria-controls={`${positive ? "reachmest" : "agency"}-panel-${index}`}
+                onClick={() => onHeadingClick(index)}
+                className={`w-full cursor-pointer border-0 bg-transparent p-0 text-left text-[.82rem] leading-[1.6] transition-opacity duration-300 sm:text-sm ${activeIndex === index ? "text-white opacity-100" : "text-slate-100 opacity-50"}`}
               >
                 <span className="font-semibold">{label}</span>
               </button>
               <div
-                aria-hidden={activeHeading !== label}
-                className="grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none"
-                style={{ gridTemplateRows: activeHeading === label ? "1fr" : "0fr", opacity: activeHeading === label ? 1 : 0 }}
+                id={`${positive ? "reachmest" : "agency"}-panel-${index}`}
+                aria-hidden={activeIndex !== index}
+                className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
+                style={{ gridTemplateRows: activeIndex === index ? "1fr" : "0fr" }}
               >
                 <div className="overflow-hidden">
-                  <p className="m-0 pt-1 text-[.82rem] leading-[1.6] text-slate-300 sm:text-sm">{description}</p>
+                  <div
+                    className="transition-[opacity,transform] delay-100 duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:delay-0 motion-reduce:transition-none"
+                    style={{
+                      opacity: activeIndex === index ? 1 : 0,
+                      transform: activeIndex === index ? "translateY(0)" : "translateY(8px)",
+                    }}
+                  >
+                    <p className="m-0 pt-1 text-[.82rem] leading-[1.6] text-slate-300 sm:text-sm">{description}</p>
+                    {activeIndex === index && (
+                      <span
+                        aria-hidden="true"
+                        className="mt-3 block h-[1.5px] origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-transparent"
+                        style={{
+                          transform: `scaleX(${progress})`,
+                          transition: "none",
+                        }}
+                      />
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -104,15 +111,12 @@ function ComparisonPanel({ title, points, positive, visible, activeHeading, onHe
 export default function ReachmestComparisonSection() {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
-  const [activeHeading, setActiveHeading] = useState(null);
-
-  const handleHeadingClick = (label, action = "toggle") => {
-    setActiveHeading((current) => {
-      if (action === "open") return label;
-      if (action === "close") return current === label ? null : current;
-      return current === label ? null : label;
-    });
-  };
+  const {
+    activeIndex,
+    progress,
+    activateItem,
+    hoverProps,
+  } = useAccordionAutoplay(agencyPoints.length, sectionRef);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -147,22 +151,24 @@ export default function ReachmestComparisonSection() {
           </p>
         </header>
 
-        <div className="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
+        <div className="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6" {...hoverProps}>
           <ComparisonPanel
             title="What a Basic Agency Approach Looks Like"
             points={agencyPoints}
             positive={false}
             visible={visible}
-            activeHeading={activeHeading}
-            onHeadingClick={handleHeadingClick}
+            activeIndex={activeIndex}
+            progress={progress}
+            onHeadingClick={activateItem}
           />
           <ComparisonPanel
             title="What You Can Expect From Reachmest"
             points={reachmestPoints}
             positive
             visible={visible}
-            activeHeading={activeHeading}
-            onHeadingClick={handleHeadingClick}
+            activeIndex={activeIndex}
+            progress={progress}
+            onHeadingClick={activateItem}
           />
         </div>
       </div>

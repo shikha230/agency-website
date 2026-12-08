@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useRef } from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import UnderlineText from "../../../components/UnderlineText";
+import { useAccordionAutoplay } from "../../../hooks/useAccordionAutoplay";
 
 const faqs = [
   {
@@ -101,11 +102,18 @@ const faqs = [
 ];
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState(0);
+  const sectionRef = useRef(null);
+  const {
+    activeIndex,
+    progress,
+    activateItem,
+    hoverProps,
+  } = useAccordionAutoplay(faqs.length, sectionRef);
 
   return (
     <section
       id="faq"
+      ref={sectionRef}
       className="relative overflow-hidden bg-[#02040a] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10 lg:py-28"
       style={{
         borderTop: "1px solid rgba(255, 255, 255, 0.08)",
@@ -164,10 +172,11 @@ export default function FaqSection() {
           {/* Right Column: Vertically Scrollable Accordion List */}
           <div
             data-lenis-prevent
+            {...hoverProps}
             className="max-h-[480px] space-y-3 overflow-y-auto pr-2 sm:max-h-[520px] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/15 hover:[&::-webkit-scrollbar-thumb]:bg-blue-400/50 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:w-1.5"
           >
             {faqs.map((faq, index) => {
-              const isOpen = openIndex === index;
+              const isOpen = activeIndex === index;
               const panelId = `faq-panel-${index}`;
 
               return (
@@ -183,10 +192,14 @@ export default function FaqSection() {
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                    onClick={() => activateItem(index)}
                     className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-4.5"
                   >
-                    <span className="text-sm font-medium leading-snug text-white sm:text-[15px]">
+                    <span
+                      className={`text-sm font-medium leading-snug transition-opacity duration-300 sm:text-[15px] ${
+                        isOpen ? "text-white opacity-100" : "text-white opacity-50"
+                      }`}
+                    >
                       {faq.question}
                     </span>
                     <ChevronDown
@@ -196,25 +209,36 @@ export default function FaqSection() {
                     />
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={panelId}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{
-                          duration: 0.3,
-                          ease: [0.16, 1, 0.3, 1],
+                  <div
+                    id={panelId}
+                    aria-hidden={!isOpen}
+                    className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none"
+                    style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                  >
+                    <div className="overflow-hidden">
+                      <div
+                        className="px-5 pb-4 transition-[opacity,transform] delay-100 duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] sm:px-6 sm:pb-5 motion-reduce:delay-0 motion-reduce:transition-none"
+                        style={{
+                          opacity: isOpen ? 1 : 0,
+                          transform: isOpen ? "translateY(0)" : "translateY(8px)",
                         }}
-                        className="overflow-hidden"
                       >
-                        <p className="px-5 pb-4 text-xs leading-relaxed text-slate-300 sm:px-6 sm:pb-5 sm:text-sm">
+                        <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
                           {faq.answer}
                         </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                        {isOpen && (
+                          <span
+                            aria-hidden="true"
+                            className="mt-3 block h-[1.5px] origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-transparent"
+                            style={{
+                              transform: `scaleX(${progress})`,
+                              transition: "none",
+                            }}
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </div>
                 </article>
               );
             })}
