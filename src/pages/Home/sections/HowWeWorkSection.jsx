@@ -178,7 +178,7 @@ export default function HowWeWorkSection() {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto mb-16 max-w-3xl text-center lg:mb-20"
         >
-          <p className="mb-3 text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
+          <p className="mb-3 text-[.75rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
             How We Work
           </p>
           <h2 className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">

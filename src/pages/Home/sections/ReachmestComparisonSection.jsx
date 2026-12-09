@@ -42,7 +42,7 @@ function Mark({ positive }) {
 
 function ComparisonPanel({ title, points, positive, visible, activeIndex, progress, onHeadingClick }) {
   return (
-    <article className={`blue-backlight relative flex h-full flex-col overflow-hidden rounded-[28px] border p-5 transition-[transform,border-color,background-color,box-shadow,filter] duration-500 sm:p-7 lg:p-8 ${positive ? "border-blue-400/25 bg-[#0b1220] shadow-[0_0_48px_rgba(37,99,235,.16)] hover:border-cyan-300/45 hover:shadow-[0_0_56px_rgba(37,99,235,.24)]" : "border-white/[.08] bg-[#101116] hover:border-rose-300/20 hover:bg-[#13151c]"} ${visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"} motion-reduce:translate-y-0 motion-reduce:transition-none motion-reduce:opacity-100`}>
+    <article className={`relative flex h-full flex-col overflow-hidden rounded-[28px] border p-5 transition-[transform,border-color,background-color,box-shadow,filter] duration-500 sm:p-7 lg:p-8 ${positive ? "blue-backlight border-blue-400/25 bg-[#0b1220] shadow-[0_0_48px_rgba(37,99,235,.16)] hover:border-cyan-300/45 hover:shadow-[0_0_56px_rgba(37,99,235,.24)]" : "rose-backlight border-white/[.08] bg-[#101116] hover:border-rose-300/20 hover:bg-[#13151c]"} ${visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"} motion-reduce:translate-y-0 motion-reduce:transition-none motion-reduce:opacity-100`}>
       {positive && <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 size-72 rounded-full bg-blue-500/25 blur-[100px] motion-safe:animate-[pulse_6s_ease-in-out_infinite] motion-reduce:animate-none" />}
       <header className="relative z-[1] border-b border-white/10 pb-4 sm:pb-5">
         <div className="mb-3 flex items-center gap-2">
@@ -90,7 +90,7 @@ function ComparisonPanel({ title, points, positive, visible, activeIndex, progre
                     {activeIndex === index && (
                       <span
                         aria-hidden="true"
-                        className="mt-3 block h-[1.5px] origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-transparent"
+                        className={`mt-3 block h-[1.5px] origin-left bg-gradient-to-r to-transparent ${positive ? "from-cyan-400 via-blue-500" : "from-rose-400 via-rose-500"}`}
                         style={{
                           transform: `scaleX(${progress})`,
                           transition: "none",
@@ -139,7 +139,7 @@ export default function ReachmestComparisonSection() {
 
       <div className="mx-auto w-full max-w-7xl">
         <header className={`mx-auto mb-7 max-w-4xl text-center transition-[transform,opacity] duration-700 ease-[cubic-bezier(.22,1,.36,1)] sm:mb-9 ${visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"} motion-reduce:translate-y-0 motion-reduce:transition-none motion-reduce:opacity-100`}>
-          <p className="mb-4 text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
+          <p className="mb-4 text-[.75rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
             The Difference Matters
           </p>
           <h2 className="text-3xl font-medium leading-[1.12] tracking-tight sm:text-4xl lg:text-[42px]">

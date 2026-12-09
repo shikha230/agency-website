@@ -15,6 +15,10 @@
     .blue-backlight:hover {
       filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.24)) drop-shadow(0 0 28px rgba(37, 99, 235, 0.12));
     }
+
+    .rose-backlight:hover {
+      filter: drop-shadow(0 0 14px rgba(251, 113, 133, 0.24)) drop-shadow(0 0 28px rgba(244, 63, 94, 0.12));
+    }
   }
 
   @media (min-width: 1400px) {

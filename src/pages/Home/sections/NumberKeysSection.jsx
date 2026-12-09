@@ -208,7 +208,7 @@ export default function NumberKeysSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f] mb-3"
+              className="text-[.75rem] font-normal uppercase tracking-[.24em] text-[#92979f] mb-3"
             >
             NUMBER KEYS
             </motion.p>

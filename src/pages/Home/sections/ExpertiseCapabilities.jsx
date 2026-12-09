@@ -254,7 +254,7 @@ export default function ExpertiseCapabilities() {
 
       <div className="mx-auto w-full max-w-[1680px] px-4 sm:px-6 lg:px-8">
         <header className="max-w-3xl text-left">
-          <p className="mb-4 text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
+          <p className="mb-4 text-[.75rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
             Expertise &amp; Capabilities
           </p>
           <h2 className="text-3xl font-medium leading-[1.12] tracking-tight sm:text-4xl lg:text-[42px]">

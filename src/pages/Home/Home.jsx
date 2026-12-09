@@ -15,7 +15,6 @@ import WhySwitchToReachmestSection from "./sections/WhySwitchToReachmestSection"
 import IndustriesWeServeSection from "./sections/IndustriesWeServeSection";
 import ClientsTestimonialsSection from "./sections/ClientsTestimonialsSection";
 import FaqSection from "./sections/FaqSection";
-import FlexibleHiringCtaSection from "./sections/FlexibleHiringCtaSection";
 
 const fadeUpVariant = {
   hidden: { opacity: 0, y: 28, filter: "blur(4px)" },
@@ -124,7 +123,6 @@ export default function Home() {
       <IndustriesWeServeSection />
       <ClientsTestimonialsSection />
       <FaqSection />
-      <FlexibleHiringCtaSection />
     </main>
   );
 }

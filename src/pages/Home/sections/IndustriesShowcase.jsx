@@ -152,7 +152,7 @@ export default function IndustriesShowcaseSection() {
       <div className="industries-showcase__inner">
         <header className="industries-showcase__header">
           <div className="industries-showcase__heading-copy">
-            <span className="mb-3 inline-block text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
+            <span className="mb-3 inline-block text-[.75rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
               Hire Experts
             </span>
             <h2 className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">

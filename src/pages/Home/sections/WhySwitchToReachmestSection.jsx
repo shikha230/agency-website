@@ -140,7 +140,7 @@ export default function WhySwitchToReachmestSection() {
           {/* Left Column: Sticky Heading + Description ABOVE Fixed-Size Dynamic Image */}
           <div className="flex flex-col lg:sticky lg:top-24 lg:self-start">
             <header className="mb-5">
-              <p className="mb-2.5 text-[.95rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
+              <p className="mb-2.5 text-[.75rem] font-normal uppercase tracking-[.24em] text-[#92979f]">
                 Why Switch to Reachmest
               </p>
               <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[38px]">
