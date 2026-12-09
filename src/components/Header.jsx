@@ -39,6 +39,14 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const closeMenuAtDesktop = () => {
+      if (window.innerWidth >= 1024) setMobileMenu(false);
+    };
+    window.addEventListener("resize", closeMenuAtDesktop);
+    return () => window.removeEventListener("resize", closeMenuAtDesktop);
+  }, []);
+
   return (
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
@@ -47,12 +55,12 @@ export default function Header() {
           : "bg-gradient-to-b from-black/85 via-black/45 to-transparent py-5"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
         <a href="/" className="group flex items-center gap-2.5" aria-label="Reachmest home">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-tr from-blue-600 to-cyan-400 text-xl font-black tracking-tighter text-white shadow-lg shadow-blue-600/40 transition-all duration-300 group-hover:rotate-6 group-hover:scale-105">
             R
           </span>
-          <span className="text-xl font-bold uppercase tracking-tight text-white">
+          <span className="text-lg font-bold uppercase tracking-tight text-white sm:text-xl">
             REACH<span className="text-blue-400">MEST</span>
           </span>
         </a>

@@ -143,7 +143,7 @@ export default function ReachmestComparisonSection() {
             The Difference Matters
           </p>
           <h2 className="text-3xl font-medium leading-[1.12] tracking-tight sm:text-4xl lg:text-[42px]">
-            Reachmest vs. Other Agencies: <UnderlineText className="whitespace-nowrap bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">A Results-Driven Comparison</UnderlineText>
+            Reachmest vs. Other Agencies: <UnderlineText className="whitespace-normal bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent sm:whitespace-nowrap">A Results-Driven Comparison</UnderlineText>
           </h2>
           <p className="mx-auto mb-0 mt-5 max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">
             <span className="mb-2 block text-base font-medium text-white sm:text-lg">We aim to break the marketing mould and support your business growth with more than clicks.</span>

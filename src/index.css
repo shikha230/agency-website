@@ -16,6 +16,16 @@
       filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.24)) drop-shadow(0 0 28px rgba(37, 99, 235, 0.12));
     }
   }
+
+  @media (min-width: 1400px) {
+    .max-w-7xl {
+      max-width: min(96vw, 110rem);
+    }
+
+    .max-w-6xl {
+      max-width: min(96vw, 110rem);
+    }
+  }
 }
 
 :root {
@@ -25,7 +35,16 @@
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
     scroll-behavior: smooth;
     background-color: #030712;
     color: #f8fafc;
@@ -38,6 +57,20 @@
   select,
   textarea {
     font-family: var(--font-body);
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  img,
+  video,
+  svg,
+  canvas {
+    max-width: 100%;
   }
 
   h1,

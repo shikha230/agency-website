@@ -36,7 +36,7 @@ export default function Home() {
 
   return (
     <main>
-      <section className="relative flex h-screen w-full flex-col justify-end overflow-hidden pb-12 pt-20">
+      <section className="relative flex h-screen h-[100svh] min-h-[560px] w-full max-w-full flex-col justify-end overflow-hidden pb-8 pt-20 sm:min-h-[600px] sm:pb-12">
         <motion.div style={{ scale: videoScale, y: videoY }} className="absolute inset-0 z-0 h-full w-full">
           <video
             autoPlay

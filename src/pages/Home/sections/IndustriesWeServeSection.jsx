@@ -133,12 +133,12 @@ export default function IndustriesWeServeSection() {
   return (
     <section
       id="industries"
-      className="relative overflow-x-clip border-t border-white/[.08] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      className="relative overflow-x-clip border-t border-white/[.08] px-5 py-12 text-white sm:px-8 sm:py-14 lg:px-10 lg:py-16"
     >
       <style>{`@keyframes industry-card-glow { 0%, 100% { opacity: .42; } 50% { opacity: .9; } } @keyframes industry-image-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.08); } } .industry-card-glow { animation: industry-card-glow 1.5s ease-in-out infinite; } .industry-card-image { animation: industry-image-pulse 1.8s ease-in-out infinite; }`}</style>
       <div className="mx-auto max-w-7xl">
         {/* Header with Left Title & Right Navigation Arrows */}
-        <header className="mb-8 flex items-center justify-between gap-4 sm:mb-10">
+        <header className="mb-6 flex items-center justify-between gap-4 sm:mb-7">
           <h2 className="text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Industries We Serve
           </h2>
@@ -167,7 +167,7 @@ export default function IndustriesWeServeSection() {
         <div
           ref={trackRef}
           onMouseLeave={() => setExpandedName(null)}
-          className="-mx-2 flex gap-4 overflow-x-auto px-2 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5"
+          className="-mx-2 flex gap-4 overflow-x-auto px-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5 sm:py-3"
         >
           {/* Featured Large Box (Healthcare) */}
           <IndustryCard
