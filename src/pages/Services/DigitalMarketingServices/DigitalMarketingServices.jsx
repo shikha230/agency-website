@@ -4,6 +4,8 @@ import IndustryInsightsSection from "./IndustryInsightsSection";
 import MarketingHighlights from "./MarketingHighlights";
 import ServicesOverview from "./ServicesOverview";
 import WhyChooseUs from "./WhyChooseUs";
+import TrendsSection from "./TrendsSection";
+import DigitalMarketingStatistics from "./DigitalMarketingStatistics";
 
 export default function DigitalMarketingServices() {
   return (
@@ -13,6 +15,8 @@ export default function DigitalMarketingServices() {
       <IndustryInsightsSection />
       <ServicesOverview />
       <WhyChooseUs />
+      <TrendsSection />
+      <DigitalMarketingStatistics />
       <ContactCTA />
     </main>
   );

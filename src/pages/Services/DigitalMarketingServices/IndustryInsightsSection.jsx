@@ -222,7 +222,9 @@ export default function IndustryInsightsSection() {
             id="industry-insights-title"
             className="text-3xl font-medium leading-tight tracking-tight text-white sm:text-4xl lg:text-[42px]"
           >
-            How Is the Digital Marketing Industry Evolving Globally?
+            How Is the{" "}
+            <span className="text-blue-400">Digital Marketing</span> Industry{" "}
+            <span className="text-blue-400">Evolving Globally</span>?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
             Explore the forces shaping digital marketing—from global
