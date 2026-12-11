@@ -1,6 +1,7 @@
 const footerLinks = [
+  { label: "Services", href: "/services/digital-marketing" },
   { label: "SEO Services", href: "/#seo-services" },
-  { label: "Why Reachmest", href: "/#why-choose-us" },
+  { label: "Why Reachmest", href: "/#why-choose-reachmest" },
   { label: "Contact", href: "/#contact" },
 ];
 

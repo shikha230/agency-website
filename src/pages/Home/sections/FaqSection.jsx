@@ -116,7 +116,7 @@ export default function FaqSection() {
     <section
       id="faq"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#02040a] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      className="relative overflow-hidden bg-[#02040a] px-5 pt-10 pb-20 text-white sm:px-8 sm:pt-12 sm:pb-24 lg:px-10 lg:pt-14 lg:pb-28"
       style={{
         borderTop: "1px solid rgba(255, 255, 255, 0.08)",
       }}
@@ -132,29 +132,37 @@ export default function FaqSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
+        <motion.header
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-10 text-center sm:mb-12"
+        >
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.42em] text-blue-400">
+            F A Q
+          </p>
+          <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[44px]">
+            Frequently Asked{" "}
+            <UnderlineText className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+              Questions
+            </UnderlineText>
+          </h2>
+        </motion.header>
+
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
-          {/* Left Column: Eyebrow, Heading & Glowing CTA Button */}
+          {/* Left Column: Glowing CTA Button */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:pt-4"
+            className="min-w-0"
           >
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.42em] text-blue-400">
-              F A Q
-            </p>
-            <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[44px]">
-              Frequently Asked{" "}
-              <UnderlineText className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-                Questions
-              </UnderlineText>
-            </h2>
-
             {/* Flexible Hiring CTA Card */}
             <div
               id="contact"
-              className="relative mt-7 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#091224] via-[#060913] to-[#081021] px-6 py-8 text-center shadow-[0_24px_60px_rgba(2,6,23,0.8)] sm:px-8 sm:py-10"
+              className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#091224] via-[#060913] to-[#081021] px-6 py-8 text-center shadow-[0_24px_60px_rgba(2,6,23,0.8)] sm:px-8 sm:py-10"
             >
               {/* Subtle ambient radial glow */}
               <div

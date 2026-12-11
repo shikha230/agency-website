@@ -1,14 +1,90 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, PhoneCall, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const navItems = [
-  { label: "Services", href: "#services" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Hire Experts", href: "#hire-experts" },
-  { label: "SEO Services", href: "#seo-services" },
-  { label: "Why Reachmest", href: "#why-choose-us" },
+  { label: "Expertise", href: "/#expertise-capabilities" },
+  { label: "Hire Experts", href: "/#hire-experts" },
+  { label: "SEO Services", href: "/#seo-services" },
+  { label: "Why Reachmest", href: "/#why-choose-reachmest" },
 ];
+
+function ServicesDropdown({
+  open,
+  onToggle,
+  onOpen,
+  onClose,
+  onNavigate,
+  mobile = false,
+}) {
+  const menuId = mobile ? "mobile-services-menu" : "desktop-services-menu";
+
+  return (
+    <div
+      className={mobile ? "" : "relative"}
+      onMouseEnter={mobile ? undefined : onOpen}
+      onMouseLeave={mobile ? undefined : onClose}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls={menuId}
+        onClick={mobile ? onToggle : onOpen}
+        className={
+          mobile
+            ? "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
+            : "group flex items-center gap-1 text-sm font-medium text-slate-200 transition-colors hover:text-blue-400"
+        }
+      >
+        Services
+        <ChevronDown
+          className={`h-3.5 w-3.5 opacity-70 transition-transform duration-300 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id={menuId}
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className={
+              mobile
+                ? "ml-3 mt-1 space-y-1 border-l border-blue-400/20 pl-3"
+                : "absolute left-0 top-full z-[60] w-[260px] pt-3"
+            }
+          >
+            <div
+              className={
+                mobile
+                  ? ""
+                  : "rounded-2xl border border-white/10 bg-[#060d1f]/95 p-2 shadow-2xl shadow-blue-950/40 backdrop-blur-xl"
+              }
+            >
+              <Link
+                to="/services/digital-marketing"
+                onClick={onNavigate}
+                className={
+                  mobile
+                    ? "flex min-h-11 items-center rounded-lg px-3 text-sm text-slate-300 transition-colors hover:bg-blue-500/10 hover:text-white"
+                    : "flex min-h-11 items-center rounded-xl px-3 text-sm text-slate-200 transition-colors hover:bg-blue-500/10 hover:text-white"
+                }
+              >
+                Digital Marketing Services
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 function ConsultationLink({ onClick }) {
   return (
@@ -29,8 +105,15 @@ function ConsultationLink({ onClick }) {
 }
 
 export default function Header() {
+  const headerRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+
+  const closeServicesMenu = () => {
+    setServicesOpen(false);
+    setMobileMenu(false);
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -41,14 +124,34 @@ export default function Header() {
 
   useEffect(() => {
     const closeMenuAtDesktop = () => {
-      if (window.innerWidth >= 1024) setMobileMenu(false);
+      if (window.innerWidth >= 1024) {
+        setMobileMenu(false);
+        setServicesOpen(false);
+      }
     };
     window.addEventListener("resize", closeMenuAtDesktop);
     return () => window.removeEventListener("resize", closeMenuAtDesktop);
   }, []);
 
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (!headerRef.current?.contains(event.target)) setServicesOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setServicesOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
   return (
     <header
+      ref={headerRef}
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "border-b border-white/10 bg-[#030712]/90 py-3.5 shadow-2xl shadow-blue-950/30 backdrop-blur-xl"
@@ -66,10 +169,17 @@ export default function Header() {
         </a>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-7 text-sm font-medium text-slate-200 lg:flex">
+          <ServicesDropdown
+            open={servicesOpen}
+            onToggle={() => setServicesOpen((open) => !open)}
+            onOpen={() => setServicesOpen(true)}
+            onClose={() => setServicesOpen(false)}
+            onNavigate={closeServicesMenu}
+          />
           {navItems.map((item) => (
             <a
               key={item.label}
-              href={`/${item.href}`}
+              href={item.href}
               className="group flex items-center gap-1 transition-colors hover:text-blue-400"
             >
               {item.label}
@@ -92,32 +202,52 @@ export default function Header() {
           type="button"
           aria-label={mobileMenu ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileMenu}
-          onClick={() => setMobileMenu((open) => !open)}
+          onClick={() => {
+            if (mobileMenu) {
+              closeServicesMenu();
+            } else {
+              setMobileMenu(true);
+            }
+          }}
           className="p-2 text-slate-200 hover:text-white lg:hidden"
         >
           {mobileMenu ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
-      {mobileMenu && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-4 border-b border-blue-900/50 bg-[#060d1f]/95 px-6 py-5 backdrop-blur-xl lg:hidden"
-        >
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={`/${item.href}`}
-              onClick={() => setMobileMenu(false)}
-              className="block text-sm text-slate-200"
-            >
-              {item.label}
-            </a>
-          ))}
-          <ConsultationLink onClick={() => setMobileMenu(false)} />
-        </motion.div>
-      )}
+      <AnimatePresence initial={false}>
+        {mobileMenu && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="space-y-2 border-b border-blue-900/50 bg-[#060d1f]/95 px-6 py-5 backdrop-blur-xl lg:hidden"
+          >
+            <ServicesDropdown
+              mobile
+              open={servicesOpen}
+              onToggle={() => setServicesOpen((open) => !open)}
+              onOpen={() => setServicesOpen(true)}
+              onClose={() => setServicesOpen(false)}
+              onNavigate={closeServicesMenu}
+            />
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={closeServicesMenu}
+                className="flex min-h-11 items-center rounded-lg px-3 text-sm text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+            <div className="px-3 pt-2">
+              <ConsultationLink onClick={closeServicesMenu} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
