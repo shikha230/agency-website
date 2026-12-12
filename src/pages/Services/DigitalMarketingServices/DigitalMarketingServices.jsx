@@ -6,6 +6,9 @@ import ServicesOverview from "./ServicesOverview";
 import WhyChooseUs from "./WhyChooseUs";
 import TrendsSection from "./TrendsSection";
 import DigitalMarketingStatistics from "./DigitalMarketingStatistics";
+import BrandGrowthSection from "./BrandGrowthSolutions";
+import ProcessWaveTimeline from "./ProcessWaveTimeline";
+
 
 export default function DigitalMarketingServices() {
   return (
@@ -17,6 +20,8 @@ export default function DigitalMarketingServices() {
       <WhyChooseUs />
       <TrendsSection />
       <DigitalMarketingStatistics />
+      <BrandGrowthSection />
+      <ProcessWaveTimeline />
       <ContactCTA />
     </main>
   );
