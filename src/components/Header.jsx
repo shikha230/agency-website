@@ -2,13 +2,38 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, PhoneCall, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import { services } from "../data/services";
+
+const seoSubServices =
+  services.find((entry) => entry.slug === "search-engine-optimization")
+    ?.subServices ?? [];
 
 const navItems = [
   { label: "Expertise", href: "/#expertise-capabilities" },
   { label: "Hire Experts", href: "/#hire-experts" },
-  { label: "SEO Services", href: "/#seo-services" },
   { label: "Why Reachmest", href: "/#why-choose-reachmest" },
 ];
+
+function SeoSubLinksList({ onNavigate, mobile = false }) {
+  const itemClass = mobile
+    ? "flex min-h-10 items-center rounded-lg px-2.5 text-xs text-slate-300 transition-colors hover:bg-blue-500/10 hover:text-white"
+    : "flex min-h-9 items-center rounded-lg px-2.5 text-xs text-slate-300 transition-colors hover:bg-blue-500/10 hover:text-white";
+
+  return (
+    <>
+      {seoSubServices.map((sub) => (
+        <Link
+          key={sub.slug}
+          to={`/services/search-engine-optimization/${sub.slug}`}
+          onClick={onNavigate}
+          className={itemClass}
+        >
+          {sub.name}
+        </Link>
+      ))}
+    </>
+  );
+}
 
 function ServicesDropdown({
   open,
@@ -18,13 +43,24 @@ function ServicesDropdown({
   onNavigate,
   mobile = false,
 }) {
+  const [seoOpen, setSeoOpen] = useState(false);
   const menuId = mobile ? "mobile-services-menu" : "desktop-services-menu";
+
+  const handleClose = () => {
+    setSeoOpen(false);
+    onClose();
+  };
+
+  const handleNavigate = () => {
+    setSeoOpen(false);
+    onNavigate();
+  };
 
   return (
     <div
       className={mobile ? "" : "relative"}
       onMouseEnter={mobile ? undefined : onOpen}
-      onMouseLeave={mobile ? undefined : onClose}
+      onMouseLeave={mobile ? undefined : handleClose}
     >
       <button
         type="button"
@@ -57,7 +93,7 @@ function ServicesDropdown({
             className={
               mobile
                 ? "ml-3 mt-1 space-y-1 border-l border-blue-400/20 pl-3"
-                : "absolute left-0 top-full z-[60] w-[260px] pt-3"
+                : "absolute left-0 top-full z-[60] w-[280px] pt-3"
             }
           >
             <div
@@ -69,15 +105,106 @@ function ServicesDropdown({
             >
               <Link
                 to="/services/digital-marketing"
-                onClick={onNavigate}
+                onClick={handleNavigate}
                 className={
                   mobile
                     ? "flex min-h-11 items-center rounded-lg px-3 text-sm text-slate-300 transition-colors hover:bg-blue-500/10 hover:text-white"
-                    : "flex min-h-11 items-center rounded-xl px-3 text-sm text-slate-200 transition-colors hover:bg-blue-500/10 hover:text-white"
+                    : "flex min-h-10 items-center rounded-xl px-3 text-sm font-medium text-slate-200 transition-colors hover:bg-blue-500/10 hover:text-white"
                 }
               >
                 Digital Marketing Services
               </Link>
+              <button
+                type="button"
+                aria-expanded={seoOpen}
+                onClick={() => setSeoOpen((prev) => !prev)}
+                className={
+                  mobile
+                    ? "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-blue-500/10 hover:text-white"
+                    : "mt-1 flex min-h-10 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-blue-500/10 hover:text-white"
+                }
+              >
+                SEO Services
+                <ChevronDown
+                  className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ${
+                    seoOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              <AnimatePresence initial={false}>
+                {seoOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="ml-3 mt-1 space-y-0.5 overflow-hidden border-l border-blue-400/20 pl-2.5"
+                  >
+                    <SeoSubLinksList onNavigate={handleNavigate} mobile={mobile} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function SeoNavDropdown({ open, onToggle, onClose, onNavigate, mobile = false }) {
+  const menuId = mobile ? "mobile-seo-menu" : "desktop-seo-menu";
+
+  return (
+    <div className={mobile ? "" : "relative"}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls={menuId}
+        onClick={onToggle}
+        className={
+          mobile
+            ? "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
+            : "group flex items-center gap-1 text-sm font-medium text-slate-200 transition-colors hover:text-blue-400"
+        }
+      >
+        SEO Services
+        <ChevronDown
+          className={`h-3.5 w-3.5 opacity-70 transition-transform duration-300 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id={menuId}
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className={
+              mobile
+                ? "ml-3 mt-1 space-y-0.5 border-l border-blue-400/20 pl-3"
+                : "absolute left-0 top-full z-[60] w-[240px] pt-3"
+            }
+          >
+            <div
+              className={
+                mobile
+                  ? ""
+                  : "rounded-2xl border border-white/10 bg-[#060d1f]/95 p-2 shadow-2xl shadow-blue-950/40 backdrop-blur-xl"
+              }
+            >
+              <SeoSubLinksList
+                onNavigate={() => {
+                  onClose();
+                  onNavigate();
+                }}
+                mobile={mobile}
+              />
             </div>
           </motion.div>
         )}
@@ -109,9 +236,11 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [seoNavOpen, setSeoNavOpen] = useState(false);
 
   const closeServicesMenu = () => {
     setServicesOpen(false);
+    setSeoNavOpen(false);
     setMobileMenu(false);
   };
 
@@ -127,6 +256,7 @@ export default function Header() {
       if (window.innerWidth >= 1024) {
         setMobileMenu(false);
         setServicesOpen(false);
+        setSeoNavOpen(false);
       }
     };
     window.addEventListener("resize", closeMenuAtDesktop);
@@ -135,10 +265,16 @@ export default function Header() {
 
   useEffect(() => {
     const handlePointerDown = (event) => {
-      if (!headerRef.current?.contains(event.target)) setServicesOpen(false);
+      if (!headerRef.current?.contains(event.target)) {
+        setServicesOpen(false);
+        setSeoNavOpen(false);
+      }
     };
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setServicesOpen(false);
+      if (event.key === "Escape") {
+        setServicesOpen(false);
+        setSeoNavOpen(false);
+      }
     };
 
     document.addEventListener("pointerdown", handlePointerDown);
@@ -172,8 +308,20 @@ export default function Header() {
           <ServicesDropdown
             open={servicesOpen}
             onToggle={() => setServicesOpen((open) => !open)}
-            onOpen={() => setServicesOpen(true)}
+            onOpen={() => {
+              setSeoNavOpen(false);
+              setServicesOpen(true);
+            }}
             onClose={() => setServicesOpen(false)}
+            onNavigate={closeServicesMenu}
+          />
+          <SeoNavDropdown
+            open={seoNavOpen}
+            onToggle={() => {
+              setServicesOpen(false);
+              setSeoNavOpen((open) => !open);
+            }}
+            onClose={() => setSeoNavOpen(false)}
             onNavigate={closeServicesMenu}
           />
           {navItems.map((item) => (
@@ -230,6 +378,13 @@ export default function Header() {
               onToggle={() => setServicesOpen((open) => !open)}
               onOpen={() => setServicesOpen(true)}
               onClose={() => setServicesOpen(false)}
+              onNavigate={closeServicesMenu}
+            />
+            <SeoNavDropdown
+              mobile
+              open={seoNavOpen}
+              onToggle={() => setSeoNavOpen((open) => !open)}
+              onClose={() => setSeoNavOpen(false)}
               onNavigate={closeServicesMenu}
             />
             {navItems.map((item) => (

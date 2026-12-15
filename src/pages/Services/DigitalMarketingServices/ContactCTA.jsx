@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
 import CtaArrow from "../../../components/CtaArrow";
 
-export default function ContactCTA() {
+export default function ContactCTA({
+  eyebrow = "Let's get started",
+  title = "Ready to Grow Your Business?",
+  description = "Let's build a smarter digital marketing strategy that drives measurable business growth.",
+  ctaLabel = "Consult Our Marketing Experts",
+}) {
   return (
     <section className="px-5 pt-20 sm:px-8 sm:pt-24 lg:px-10 lg:pt-28">
       <motion.div
@@ -17,18 +22,17 @@ export default function ContactCTA() {
         />
         <div className="relative mx-auto max-w-2xl">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-blue-300">
-            Let&apos;s get started
+            {eyebrow}
           </p>
           <h2 className="text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-            Ready to Grow Your Business?
+            {title}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            Let&apos;s build a smarter digital marketing strategy that drives
-            measurable business growth.
+            {description}
           </p>
           <div className="mt-7 flex justify-center">
             <CtaArrow href="/#contact" variant="dark">
-              Consult Our Marketing Experts
+              {ctaLabel}
             </CtaArrow>
           </div>
         </div>
