@@ -8,6 +8,8 @@ import TrendsSection from "./TrendsSection";
 import DigitalMarketingStatistics from "./DigitalMarketingStatistics";
 import BrandGrowthSection from "./BrandGrowthSolutions";
 import ProcessWaveTimeline from "./ProcessWaveTimeline";
+import DigitalMarketingApproach from "./DigitalMarketingApproach";
+import WhenItMatters from "./WhenItMatters";
 
 
 export default function DigitalMarketingServices() {
@@ -22,6 +24,8 @@ export default function DigitalMarketingServices() {
       <DigitalMarketingStatistics />
       <BrandGrowthSection />
       <ProcessWaveTimeline />
+      <DigitalMarketingApproach />
+      <WhenItMatters />
       <ContactCTA />
     </main>
   );
