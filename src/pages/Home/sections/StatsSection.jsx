@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { COUNT_UP_DURATION } from "../../../constants/animationDurations";
 import {
   motion,

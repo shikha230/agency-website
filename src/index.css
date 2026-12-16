@@ -9,7 +9,6 @@
     to { stroke-dashoffset: 0; }
   }
 }
-
 @layer utilities {
   @media (hover: hover) and (pointer: fine) {
     .blue-backlight:hover {
@@ -101,3 +100,4 @@
     background: #2563eb;
   }
 }
+
