@@ -15,31 +15,15 @@ export const servicesMegaMenu = [
   {
     id: "seo-service",
     label: "SEO Service",
-    to: "/services/search-engine-optimization",
+    to: "/services/seo-services/local-seo",
     subServices: [
       {
         label: "Local SEO Service",
-        to: "/services/search-engine-optimization/local-seo",
+        to: "/services/seo-services/local-seo",
       },
       {
         label: "National SEO Service",
-        to: "/services/search-engine-optimization/national-seo",
-      },
-      {
-        label: "International SEO Service",
-        to: "/services/search-engine-optimization/international-seo",
-      },
-      {
-        label: "Ecommerce SEO Service",
-        to: "/services/search-engine-optimization/ecommerce-seo",
-      },
-      {
-        label: "Technical SEO Service",
-        to: "/services/search-engine-optimization/technical-seo",
-      },
-      {
-        label: "Link Building Service",
-        to: "/services/search-engine-optimization/link-building",
+        to: "/services/seo-services/national-seo",
       },
     ],
   },

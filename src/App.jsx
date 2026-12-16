@@ -1,8 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import DigitalMarketingServices from "./pages/Services/DigitalMarketingServices/DigitalMarketingServices";
-import SeoServices from "./pages/Services/SeoServices/SeoServices";
-import SeoSubServicePage from "./pages/Services/SeoServices/SeoSubServicePage";
+import LocalSEO from "./pages/Services/SeoServices/LocalSEO/LocalSEO";
+import NationalSEO from "./pages/Services/SeoServices/NationalSEO/NationalSEO";
 import ServiceDetailPage from "./pages/Services/ServiceDetailPage";
 import SiteLayout from "./layouts/SiteLayout";
 
@@ -22,17 +22,31 @@ export default function App() {
           />
           <Route
             path="services/seo-services"
-            element={
-              <Navigate to="/services/search-engine-optimization" replace />
-            }
+            element={<Navigate to="/services/seo-services/local-seo" replace />}
           />
           <Route
             path="services/search-engine-optimization"
-            element={<SeoServices />}
+            element={<Navigate to="/services/seo-services/local-seo" replace />}
+          />
+          <Route
+            path="services/seo-services/local-seo"
+            element={<LocalSEO />}
+          />
+          <Route
+            path="services/seo-services/national-seo"
+            element={<NationalSEO />}
+          />
+          <Route
+            path="services/search-engine-optimization/local-seo"
+            element={<Navigate to="/services/seo-services/local-seo" replace />}
+          />
+          <Route
+            path="services/search-engine-optimization/national-seo"
+            element={<Navigate to="/services/seo-services/national-seo" replace />}
           />
           <Route
             path="services/search-engine-optimization/:subSlug"
-            element={<SeoSubServicePage />}
+            element={<Navigate to="/services/seo-services/local-seo" replace />}
           />
           <Route path="services/:slug" element={<ServiceDetailPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
