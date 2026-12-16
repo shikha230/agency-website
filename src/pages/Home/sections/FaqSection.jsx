@@ -3,8 +3,9 @@ import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import UnderlineText from "../../../components/UnderlineText";
 import { useAccordionAutoplay } from "../../../hooks/useAccordionAutoplay";
+import FaqInquiryForm from "./FaqInquiryForm";
 
-const faqs = [
+const defaultFaqs = [
   {
     question: "What services are included in a digital marketing package?",
     answer:
@@ -103,14 +104,17 @@ const faqs = [
 
 const ringSizes = [180, 290, 400, 510];
 
-export default function FaqSection() {
+export default function FaqSection({
+  items = defaultFaqs,
+  showInquiryForm = false,
+}) {
   const sectionRef = useRef(null);
   const {
     activeIndex,
     progress,
     activateItem,
     hoverProps,
-  } = useAccordionAutoplay(faqs.length, sectionRef);
+  } = useAccordionAutoplay(items.length, sectionRef);
 
   return (
     <section
@@ -159,11 +163,14 @@ export default function FaqSection() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="min-w-0"
           >
-            {/* Flexible Hiring CTA Card */}
-            <div
-              id="contact"
-              className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#091224] via-[#060913] to-[#081021] px-6 py-8 text-center shadow-[0_24px_60px_rgba(2,6,23,0.8)] sm:px-8 sm:py-10"
-            >
+            {showInquiryForm ? (
+              <FaqInquiryForm />
+            ) : (
+              /* Flexible Hiring CTA Card */
+              <div
+                id="contact"
+                className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#091224] via-[#060913] to-[#081021] px-6 py-8 text-center shadow-[0_24px_60px_rgba(2,6,23,0.8)] sm:px-8 sm:py-10"
+              >
               {/* Subtle ambient radial glow */}
               <div
                 aria-hidden="true"
@@ -209,7 +216,7 @@ export default function FaqSection() {
 
                 <div className="mt-6 flex justify-center">
                   <motion.a
-                    href="#contact"
+                    href="/#contact"
                     whileHover={{ y: -2, scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
@@ -219,7 +226,8 @@ export default function FaqSection() {
                   </motion.a>
                 </div>
               </div>
-            </div>
+              </div>
+            )}
           </motion.div>
 
           {/* Right Column: Vertically Scrollable Accordion List */}
@@ -228,7 +236,7 @@ export default function FaqSection() {
             {...hoverProps}
             className="max-h-[480px] space-y-3 overflow-y-auto pr-2 sm:max-h-[520px] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/15 hover:[&::-webkit-scrollbar-thumb]:bg-blue-400/50 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:w-1.5"
           >
-            {faqs.map((faq, index) => {
+            {items.map((faq, index) => {
               const isOpen = activeIndex === index;
               const panelId = `faq-panel-${index}`;
 

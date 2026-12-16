@@ -1,217 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, PhoneCall, X } from "lucide-react";
-import { Link } from "react-router-dom";
-import { services } from "../data/services";
-
-const seoSubServices =
-  services.find((entry) => entry.slug === "search-engine-optimization")
-    ?.subServices ?? [];
+import {
+  hireMenuItems,
+  megaMenuCta,
+  servicesMegaMenu,
+} from "../data/navigationMenu";
+import {
+  HireDropdown,
+  MobileNavigationAccordion,
+  ServicesMegaMenu,
+} from "./MegaMenu";
 
 const navItems = [
   { label: "Expertise", href: "/#expertise-capabilities" },
-  { label: "Hire Experts", href: "/#hire-experts" },
   { label: "Why Reachmest", href: "/#why-choose-reachmest" },
 ];
-
-function SeoSubLinksList({ onNavigate, mobile = false }) {
-  const itemClass = mobile
-    ? "flex min-h-10 items-center rounded-lg px-2.5 text-xs text-slate-300 transition-colors hover:bg-blue-500/10 hover:text-white"
-    : "flex min-h-9 items-center rounded-lg px-2.5 text-xs text-slate-300 transition-colors hover:bg-blue-500/10 hover:text-white";
-
-  return (
-    <>
-      {seoSubServices.map((sub) => (
-        <Link
-          key={sub.slug}
-          to={`/services/search-engine-optimization/${sub.slug}`}
-          onClick={onNavigate}
-          className={itemClass}
-        >
-          {sub.name}
-        </Link>
-      ))}
-    </>
-  );
-}
-
-function ServicesDropdown({
-  open,
-  onToggle,
-  onOpen,
-  onClose,
-  onNavigate,
-  mobile = false,
-}) {
-  const [seoOpen, setSeoOpen] = useState(false);
-  const menuId = mobile ? "mobile-services-menu" : "desktop-services-menu";
-
-  const handleClose = () => {
-    setSeoOpen(false);
-    onClose();
-  };
-
-  const handleNavigate = () => {
-    setSeoOpen(false);
-    onNavigate();
-  };
-
-  return (
-    <div
-      className={mobile ? "" : "relative"}
-      onMouseEnter={mobile ? undefined : onOpen}
-      onMouseLeave={mobile ? undefined : handleClose}
-    >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="true"
-        aria-controls={menuId}
-        onClick={mobile ? onToggle : onOpen}
-        className={
-          mobile
-            ? "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
-            : "group flex items-center gap-1 text-sm font-medium text-slate-200 transition-colors hover:text-blue-400"
-        }
-      >
-        Services
-        <ChevronDown
-          className={`h-3.5 w-3.5 opacity-70 transition-transform duration-300 ${
-            open ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={menuId}
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className={
-              mobile
-                ? "ml-3 mt-1 space-y-1 border-l border-blue-400/20 pl-3"
-                : "absolute left-0 top-full z-[60] w-[280px] pt-3"
-            }
-          >
-            <div
-              className={
-                mobile
-                  ? ""
-                  : "rounded-2xl border border-white/10 bg-[#060d1f]/95 p-2 shadow-2xl shadow-blue-950/40 backdrop-blur-xl"
-              }
-            >
-              <Link
-                to="/services/digital-marketing"
-                onClick={handleNavigate}
-                className={
-                  mobile
-                    ? "flex min-h-11 items-center rounded-lg px-3 text-sm text-slate-300 transition-colors hover:bg-blue-500/10 hover:text-white"
-                    : "flex min-h-10 items-center rounded-xl px-3 text-sm font-medium text-slate-200 transition-colors hover:bg-blue-500/10 hover:text-white"
-                }
-              >
-                Digital Marketing Services
-              </Link>
-              <button
-                type="button"
-                aria-expanded={seoOpen}
-                onClick={() => setSeoOpen((prev) => !prev)}
-                className={
-                  mobile
-                    ? "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-blue-500/10 hover:text-white"
-                    : "mt-1 flex min-h-10 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-blue-500/10 hover:text-white"
-                }
-              >
-                SEO Services
-                <ChevronDown
-                  className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ${
-                    seoOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              <AnimatePresence initial={false}>
-                {seoOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className="ml-3 mt-1 space-y-0.5 overflow-hidden border-l border-blue-400/20 pl-2.5"
-                  >
-                    <SeoSubLinksList onNavigate={handleNavigate} mobile={mobile} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function SeoNavDropdown({ open, onToggle, onClose, onNavigate, mobile = false }) {
-  const menuId = mobile ? "mobile-seo-menu" : "desktop-seo-menu";
-
-  return (
-    <div className={mobile ? "" : "relative"}>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="true"
-        aria-controls={menuId}
-        onClick={onToggle}
-        className={
-          mobile
-            ? "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-left text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
-            : "group flex items-center gap-1 text-sm font-medium text-slate-200 transition-colors hover:text-blue-400"
-        }
-      >
-        SEO Services
-        <ChevronDown
-          className={`h-3.5 w-3.5 opacity-70 transition-transform duration-300 ${
-            open ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={menuId}
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className={
-              mobile
-                ? "ml-3 mt-1 space-y-0.5 border-l border-blue-400/20 pl-3"
-                : "absolute left-0 top-full z-[60] w-[240px] pt-3"
-            }
-          >
-            <div
-              className={
-                mobile
-                  ? ""
-                  : "rounded-2xl border border-white/10 bg-[#060d1f]/95 p-2 shadow-2xl shadow-blue-950/40 backdrop-blur-xl"
-              }
-            >
-              <SeoSubLinksList
-                onNavigate={() => {
-                  onClose();
-                  onNavigate();
-                }}
-                mobile={mobile}
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
 
 function ConsultationLink({ onClick }) {
   return (
@@ -236,11 +40,11 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [seoNavOpen, setSeoNavOpen] = useState(false);
+  const [hireOpen, setHireOpen] = useState(false);
 
-  const closeServicesMenu = () => {
+  const closeAllMenus = () => {
     setServicesOpen(false);
-    setSeoNavOpen(false);
+    setHireOpen(false);
     setMobileMenu(false);
   };
 
@@ -256,7 +60,7 @@ export default function Header() {
       if (window.innerWidth >= 1024) {
         setMobileMenu(false);
         setServicesOpen(false);
-        setSeoNavOpen(false);
+        setHireOpen(false);
       }
     };
     window.addEventListener("resize", closeMenuAtDesktop);
@@ -267,13 +71,13 @@ export default function Header() {
     const handlePointerDown = (event) => {
       if (!headerRef.current?.contains(event.target)) {
         setServicesOpen(false);
-        setSeoNavOpen(false);
+        setHireOpen(false);
       }
     };
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setServicesOpen(false);
-        setSeoNavOpen(false);
+        setHireOpen(false);
       }
     };
 
@@ -288,6 +92,10 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
+      onMouseLeave={() => {
+        setServicesOpen(false);
+        setHireOpen(false);
+      }}
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "border-b border-white/10 bg-[#030712]/90 py-3.5 shadow-2xl shadow-blue-950/30 backdrop-blur-xl"
@@ -295,7 +103,11 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
-        <a href="/" className="group flex items-center gap-2.5" aria-label="Reachmest home">
+        <a
+          href="/"
+          className="group flex items-center gap-2.5"
+          aria-label="Reachmest home"
+        >
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-tr from-blue-600 to-cyan-400 text-xl font-black tracking-tighter text-white shadow-lg shadow-blue-600/40 transition-all duration-300 group-hover:rotate-6 group-hover:scale-105">
             R
           </span>
@@ -304,30 +116,60 @@ export default function Header() {
           </span>
         </a>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 text-sm font-medium text-slate-200 lg:flex">
-          <ServicesDropdown
-            open={servicesOpen}
-            onToggle={() => setServicesOpen((open) => !open)}
-            onOpen={() => {
-              setSeoNavOpen(false);
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-7 text-sm font-medium text-slate-200 lg:flex"
+        >
+          <button
+            type="button"
+            aria-expanded={servicesOpen}
+            aria-haspopup="true"
+            aria-controls="desktop-services-mega-menu"
+            onMouseEnter={() => {
+              setHireOpen(false);
               setServicesOpen(true);
             }}
-            onClose={() => setServicesOpen(false)}
-            onNavigate={closeServicesMenu}
-          />
-          <SeoNavDropdown
-            open={seoNavOpen}
+            onClick={() => {
+              setHireOpen(false);
+              setServicesOpen((prev) => !prev);
+            }}
+            className={`group flex cursor-pointer items-center gap-1 text-sm font-medium transition-colors ${
+              servicesOpen
+                ? "text-blue-400"
+                : "text-slate-200 hover:text-blue-400"
+            }`}
+          >
+            Services
+            <ChevronDown
+              className={`h-3.5 w-3.5 opacity-70 transition-transform duration-300 ${
+                servicesOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+
+          <HireDropdown
+            open={hireOpen}
+            items={hireMenuItems}
+            onOpen={() => {
+              setServicesOpen(false);
+              setHireOpen(true);
+            }}
+            onClose={() => setHireOpen(false)}
             onToggle={() => {
               setServicesOpen(false);
-              setSeoNavOpen((open) => !open);
+              setHireOpen((prev) => !prev);
             }}
-            onClose={() => setSeoNavOpen(false)}
-            onNavigate={closeServicesMenu}
+            onNavigate={closeAllMenus}
           />
+
           {navItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
+              onMouseEnter={() => {
+                setServicesOpen(false);
+                setHireOpen(false);
+              }}
               className="group flex items-center gap-1 transition-colors hover:text-blue-400"
             >
               {item.label}
@@ -348,21 +190,38 @@ export default function Header() {
 
         <button
           type="button"
-          aria-label={mobileMenu ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            mobileMenu ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={mobileMenu}
           onClick={() => {
             if (mobileMenu) {
-              closeServicesMenu();
+              closeAllMenus();
             } else {
               setMobileMenu(true);
             }
           }}
           className="p-2 text-slate-200 hover:text-white lg:hidden"
         >
-          {mobileMenu ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {mobileMenu ? (
+            <X className="h-6 w-6" />
+          ) : (
+            <Menu className="h-6 w-6" />
+          )}
         </button>
       </div>
 
+      {/* Full-Width Desktop Mega Menu */}
+      <div className="hidden lg:block">
+        <ServicesMegaMenu
+          open={servicesOpen}
+          categories={servicesMegaMenu}
+          cta={megaMenuCta}
+          onNavigate={closeAllMenus}
+        />
+      </div>
+
+      {/* Mobile & Tablet Accordion Menu */}
       <AnimatePresence initial={false}>
         {mobileMenu && (
           <motion.div
@@ -372,33 +231,23 @@ export default function Header() {
             transition={{ duration: 0.2 }}
             className="space-y-2 border-b border-blue-900/50 bg-[#060d1f]/95 px-6 py-5 backdrop-blur-xl lg:hidden"
           >
-            <ServicesDropdown
-              mobile
-              open={servicesOpen}
-              onToggle={() => setServicesOpen((open) => !open)}
-              onOpen={() => setServicesOpen(true)}
-              onClose={() => setServicesOpen(false)}
-              onNavigate={closeServicesMenu}
-            />
-            <SeoNavDropdown
-              mobile
-              open={seoNavOpen}
-              onToggle={() => setSeoNavOpen((open) => !open)}
-              onClose={() => setSeoNavOpen(false)}
-              onNavigate={closeServicesMenu}
+            <MobileNavigationAccordion
+              categories={servicesMegaMenu}
+              hireItems={hireMenuItems}
+              onNavigate={closeAllMenus}
             />
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                onClick={closeServicesMenu}
+                onClick={closeAllMenus}
                 className="flex min-h-11 items-center rounded-lg px-3 text-sm text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {item.label}
               </a>
             ))}
             <div className="px-3 pt-2">
-              <ConsultationLink onClick={closeServicesMenu} />
+              <ConsultationLink onClick={closeAllMenus} />
             </div>
           </motion.div>
         )}

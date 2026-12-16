@@ -122,7 +122,7 @@ export default function Home() {
       <HireExpertsShowcase />
       <IndustriesWeServeSection />
       <ClientsTestimonialsSection />
-      <FaqSection />
+      <FaqSection showInquiryForm />
     </main>
   );
 }

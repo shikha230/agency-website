@@ -1,4 +1,3 @@
-import ContactCTA from "./ContactCTA";
 import HeroSection from "./HeroSection";
 import IndustryInsightsSection from "./IndustryInsightsSection";
 import MarketingHighlights from "./MarketingHighlights";
@@ -10,6 +9,12 @@ import BrandGrowthSection from "./BrandGrowthSolutions";
 import ProcessWaveTimeline from "./ProcessWaveTimeline";
 import DigitalMarketingApproach from "./DigitalMarketingApproach";
 import WhenItMatters from "./WhenItMatters";
+import WhyChooseReachmestDigitalMarketing from "./WhyChooseReachmestDigitalMarketing";
+import TechStackSection from "./TechStackSection";
+import IndustriesWeServeSection from "../../Home/sections/IndustriesWeServeSection";
+import ClientsTestimonialsSection from "../../Home/sections/ClientsTestimonialsSection";
+import FaqSection from "../../Home/sections/FaqSection";
+import { digitalMarketingFaqs } from "./digitalMarketingFaqs";
 
 
 export default function DigitalMarketingServices() {
@@ -26,7 +31,11 @@ export default function DigitalMarketingServices() {
       <ProcessWaveTimeline />
       <DigitalMarketingApproach />
       <WhenItMatters />
-      <ContactCTA />
+      <WhyChooseReachmestDigitalMarketing />
+      <TechStackSection />
+      <IndustriesWeServeSection />
+      <ClientsTestimonialsSection />
+      <FaqSection items={digitalMarketingFaqs} />
     </main>
   );
 }

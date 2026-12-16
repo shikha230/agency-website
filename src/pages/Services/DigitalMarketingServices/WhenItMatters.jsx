@@ -326,9 +326,6 @@ export default function WhenItMatters() {
         })}
       </div>
 
-      <p className="mt-2 text-center text-xs tracking-[0.08em] text-white/35">
-        Hover a card to pause &amp; read · tap on mobile
-      </p>
     </section>
   );
 }
