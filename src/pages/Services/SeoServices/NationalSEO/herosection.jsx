@@ -8,6 +8,19 @@ import {
 } from "lucide-react";
 import CtaArrow from "../../../../components/CtaArrow";
 import StatsSection from "./StatsSection";
+import NationalSEOInformation from "./NationalSEOInformation";
+import Benefitsnationalseo from "./benefitsnationalseo";
+import SeoTrendsAccordion from "./SeoTrendsAccordion";
+import SeoStatisticsSlider from "./SeoStatisticsSlider";
+import IndustriesShowcaseSection from "./IndustriesShowcaseSection";
+import SeoProcessStack from "./SeoProcessStack";
+import WhyChooseReachmest from "./WhyChooseReachmest";
+import WhyNationalSEO from "./WhyNationalSEO";
+import NationalSEOProcess from "./NationalSEOProcess";
+import TechnologyStack from "./TechnologyStack";
+import IndustriesWeServeSection from "./IndustriesWeServeSection";
+import ClientsTestimonialsSection from "./ClientsTestimonialsSection";
+import FaqSection from "./FaqSection";
 
 function NationalSearchDashboard() {
   return (
@@ -189,6 +202,19 @@ export default function NationalSEO() {
         </div>
       </section>
       <StatsSection />
+     <NationalSEOInformation />
+     <Benefitsnationalseo />
+     <SeoTrendsAccordion />
+     <SeoStatisticsSlider />
+    <IndustriesShowcaseSection />
+    <SeoProcessStack />
+    <WhyChooseReachmest />
+    <WhyNationalSEO />
+    <NationalSEOProcess />
+    <TechnologyStack />
+    <IndustriesWeServeSection />
+    <ClientsTestimonialsSection />
+    <FaqSection showInquiryForm />
     </main>
   );
 }

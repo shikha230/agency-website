@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { COUNT_UP_DURATION } from "../../../constants/animationDurations";
-import UnderlineText from "../../../components/UnderlineText";
 import {
   motion,
   animate,
@@ -222,9 +221,9 @@ export default function NumberKeysSection() {
             >
               Reachmest: {" "}
 
-               <UnderlineText className="bg-[linear-gradient(90deg,#60a5fa,#22d3ee)] bg-clip-text text-transparent">
+               <span className="bg-[linear-gradient(90deg,#60a5fa,#22d3ee)] bg-clip-text text-transparent">
                 Building Smarter Digital Futures
-              </UnderlineText> 
+              </span>
                  <span className="ml-2 text-white">
   Through Marketing Technology
 </span>

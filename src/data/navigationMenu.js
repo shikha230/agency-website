@@ -25,6 +25,18 @@ export const servicesMegaMenu = [
         label: "National SEO Service",
         to: "/services/seo-services/national-seo",
       },
+      {
+        label: "International SEO Service",
+        to: "/services/seo-services/international-seo",
+      },
+      {
+        label: "Ecommerce SEO Service",
+        to: "/services/seo-services/ecommerce-seo",
+      },
+      {
+        label: "Technical SEO Service",
+        to: "/services/seo-services/technical-seo",
+      },
     ],
   },
   {

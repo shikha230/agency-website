@@ -3,6 +3,9 @@ import Home from "./pages/Home/Home";
 import DigitalMarketingServices from "./pages/Services/DigitalMarketingServices/DigitalMarketingServices";
 import LocalSEO from "./pages/Services/SeoServices/LocalSEO/LocalSEO.jsx";
 import NationalSEO from "./pages/Services/SeoServices/NationalSEO/herosection.jsx";
+import InternationalSEO from "./pages/Services/SeoServices/International SEO/herosection.jsx";
+import EcommerceSEO from "./pages/Services/SeoServices/Ecommerce SEO/herosection.jsx";
+import TechnicalSEO from "./pages/Services/SeoServices/Technical SEO/herosection.jsx";
 import ServiceDetailPage from "./pages/Services/ServiceDetailPage";
 import SiteLayout from "./layouts/SiteLayout";
 
@@ -35,6 +38,18 @@ export default function App() {
           <Route
             path="services/seo-services/national-seo"
             element={<NationalSEO />}
+          />
+          <Route
+            path="services/seo-services/international-seo"
+            element={<InternationalSEO />}
+          />
+          <Route
+            path="services/seo-services/ecommerce-seo"
+            element={<EcommerceSEO />}
+          />
+          <Route
+            path="services/seo-services/technical-seo"
+            element={<TechnicalSEO />}
           />
           <Route
             path="services/search-engine-optimization/local-seo"
