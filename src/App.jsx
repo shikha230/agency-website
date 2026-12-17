@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import DigitalMarketingServices from "./pages/Services/DigitalMarketingServices/DigitalMarketingServices";
-import LocalSEO from "./pages/Services/SeoServices/LocalSEO/LocalSEO.jsx";
+import LocalSEO from "./pages/Services/SeoServices/LocalSEO/Home";
 import NationalSEO from "./pages/Services/SeoServices/NationalSEO/herosection.jsx";
 import InternationalSEO from "./pages/Services/SeoServices/International SEO/herosection.jsx";
 import EcommerceSEO from "./pages/Services/SeoServices/Ecommerce SEO/herosection.jsx";

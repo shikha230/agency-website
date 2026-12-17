@@ -1,39 +1,102 @@
+"use client";
 
-import React, { useRef, useState } from "react";
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useMotionTemplate,
+} from "framer-motion";
 
-export function CometCard({ children, className = "" }) {
-  const cardRef = useRef(null);
-  const [style, setStyle] = useState({});
+export function CometCard({
+  rotateDepth = 17.5,
+  translateDepth = 20,
+  className = "",
+  children,
+}) {
+  const ref = useRef(null);
 
-  const handleMouseMove = (e) => {
-    const rect = cardRef.current.getBoundingClientRect();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
 
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
+  const mouseXSpring = useSpring(x);
+  const mouseYSpring = useSpring(y);
 
-    setStyle({
-      transform: `perspective(1000px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 10}deg) scale3d(1.02, 1.02, 1.02)`,
-    });
-  };
+  const rotateX = useTransform(
+    mouseYSpring,
+    [-0.5, 0.5],
+    [`-${rotateDepth}deg`, `${rotateDepth}deg`],
+  );
+  const rotateY = useTransform(
+    mouseXSpring,
+    [-0.5, 0.5],
+    [`${rotateDepth}deg`, `-${rotateDepth}deg`],
+  );
 
-  const reset = () => {
-    setStyle({
-      transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
-    });
-  };
+  const translateX = useTransform(
+    mouseXSpring,
+    [-0.5, 0.5],
+    [`-${translateDepth}px`, `${translateDepth}px`],
+  );
+  const translateY = useTransform(
+    mouseYSpring,
+    [-0.5, 0.5],
+    [`${translateDepth}px`, `-${translateDepth}px`],
+  );
+
+  const glareX = useTransform(mouseXSpring, [-0.5, 0.5], [0, 100]);
+  const glareY = useTransform(mouseYSpring, [-0.5, 0.5], [0, 100]);
+  const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.9) 10%, rgba(255, 255, 255, 0.75) 20%, rgba(255, 255, 255, 0) 80%)`;
+
+  function handleMouseMove(event) {
+    if (!ref.current) return;
+
+    const rect = ref.current.getBoundingClientRect();
+    const mouseX = event.clientX - rect.left;
+    const mouseY = event.clientY - rect.top;
+
+    x.set(mouseX / rect.width - 0.5);
+    y.set(mouseY / rect.height - 0.5);
+  }
+
+  function handleMouseLeave() {
+    x.set(0);
+    y.set(0);
+  }
 
   return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={reset}
-      className={`w-full transition-transform duration-300 ease-out ${className}`}
-      style={{
-        ...style,
-        transformStyle: "preserve-3d",
-      }}
-    >
-      {children}
+    <div className={`[perspective:1000px] [transform-style:preserve-3d] ${className}`}>
+      <motion.div
+        ref={ref}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          rotateX,
+          rotateY,
+          translateX,
+          translateY,
+          boxShadow:
+            "rgba(0, 0, 0, 0.01) 0px 520px 146px 0px, rgba(0, 0, 0, 0.04) 0px 333px 133px 0px, rgba(0, 0, 0, 0.26) 0px 83px 83px 0px, rgba(0, 0, 0, 0.29) 0px 21px 46px 0px",
+        }}
+        initial={{ scale: 1, z: 0 }}
+        whileHover={{
+          scale: 1.05,
+          z: 50,
+          transition: { duration: 0.2 },
+        }}
+        className="relative w-full rounded-2xl"
+      >
+        {children}
+        <motion.div
+          className="pointer-events-none absolute inset-0 z-50 h-full w-full rounded-[16px] mix-blend-overlay"
+          style={{
+            background: glareBackground,
+            opacity: 0.6,
+          }}
+          transition={{ duration: 0.2 }}
+        />
+      </motion.div>
     </div>
   );
 }
