@@ -6,6 +6,7 @@ import NationalSEO from "./pages/Services/SeoServices/NationalSEO/herosection.js
 import InternationalSEO from "./pages/Services/SeoServices/International SEO/herosection.jsx";
 import EcommerceSEO from "./pages/Services/SeoServices/Ecommerce SEO/herosection.jsx";
 import TechnicalSEO from "./pages/Services/SeoServices/Technical SEO/herosection.jsx";
+import LinkBuildingSEO from "./pages/Services/SeoServices/LinkBuildingSEO/herosection.jsx";
 import ServiceDetailPage from "./pages/Services/ServiceDetailPage";
 import SiteLayout from "./layouts/SiteLayout";
 
@@ -50,6 +51,10 @@ export default function App() {
           <Route
             path="services/seo-services/technical-seo"
             element={<TechnicalSEO />}
+          />
+          <Route
+            path="services/seo-services/link-building-seo"
+            element={<LinkBuildingSEO />}
           />
           <Route
             path="services/search-engine-optimization/local-seo"

@@ -37,6 +37,10 @@ export const servicesMegaMenu = [
         label: "Technical SEO Service",
         to: "/services/seo-services/technical-seo",
       },
+      {
+        label: "Link Building SEO",
+        to: "/services/seo-services/link-building-seo",
+      },
     ],
   },
   {
